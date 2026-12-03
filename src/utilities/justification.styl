@@ -1,8 +1,10 @@
-names = "start" "center" "end" "between" "around" "evenly"
+@require "../mixins/layers"
 
+names = "start" "center" "end" "between" "around" "evenly"
 values = "start" "center" "end" "space-between" "space-around" "space-evenly"
 
-for name, i in names
-  value = values[i]
-  .justify-{name}
-    justify-content unquote(value)
+@layer utilities
+  for name, i in names
+    value = values[i]
+    .justify-{name}
+      justify-content unquote(value)

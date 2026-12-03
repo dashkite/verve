@@ -1,0 +1,43 @@
+@require "../mixins/layers"
+
+plain-input = 'input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="reset"], [type="button"])'
+
+{plain-input}
+  display inline-block
+  width 100%
+  font-family var(--copy-font, system-ui, -apple-system, sans-serif)
+  font-size var(--default-copy-font-size, 1rem)
+  line-height var(--default-copy-line-height, 1.5rem)
+  border-radius var(--radius-control, 0.25rem)
+  border var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
+  color var(--foreground, currentColor)
+  background-color var(--background, Canvas)
+  padding-block calc(2 * var(--quantum, 0.25rem))
+  padding-inline calc(3 * var(--quantum, 0.25rem))
+
+{plain-input}:invalid
+  border-color var(--warning, orange)
+
+{plain-input}:focus,
+{plain-input}:focus-visible
+  outline none
+  border-color var(--highlight, AccentColor)
+  box-shadow 0 0 0 3px s("var(--focus-ring, oklch(from var(--highlight, AccentColor) l c h / 0.35))")
+
+{plain-input}:disabled
+  opacity 0.5
+  cursor not-allowed
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus
+  border var(--border-width, 1px) solid var(--highlight, AccentColor)
+  -webkit-text-fill-color var(--foreground, currentColor)
+  -webkit-box-shadow 0 0 0px 1000px var(--background) inset
+  transition background-color 5000s ease-in-out 0s

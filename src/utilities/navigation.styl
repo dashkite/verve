@@ -1,25 +1,7 @@
-@require "../mixins/typography"
+@require "../mixins/layers"
 
-.button
-  display flex
-  justify-content center
-  align-items center
-  padding 1rem
-  color var(--background-color)
-  background var(--highlight)
-  border var(--border-thinnest)
-  border-radius var(--radius-small)
-  min-width 8rem
-
-  &:visited, &:hover
-    color var(--background-color)
-
-  &:focus-visible
-    outline 1px solid var(--accent)
-    outline-offset 1px  
-
-  --spacing 0.8 !important
-  
-  p, li, blockquote
-    font-family var(--base-font)
-    text-align center
+@layer utilities
+  .button
+    p, li, blockquote
+      font-family var(--copy-font, system-ui, -apple-system, sans-serif)
+      text-align center

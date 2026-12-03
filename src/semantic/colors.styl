@@ -1,44 +1,53 @@
-// :root, :host
-  
-//   --foreground var(--light-foreground)
-//   --foreground-color var(--light-foreground-color)
-//   --background var(--light-background)
-//   --background-color var(--light-background-color)
-//   --highlight var(--light-highlight)
-//   --highlight-color var(--light-highlight-color)
-//   --accent var(--light-accent)
-//   --accent-color var(--light-accent-color)
+@require "../mixins/layers"
+@require "../mixins/colors"
 
-//   @media (prefers-color-scheme: dark)
-//     --foreground var(--dark-foreground)
-//     --foreground-color var(--dark-foreground-color)
-//     --background var(--dark-background)
-//     --background-color var(--dark-background-color)
-//     --highlight var(--dark-highlight)
-//     --highlight-color var(--dark-highlight-color)
-//     --accent var(--dark-accent)
-//     --accent-color var(--dark-accent-color)
+apply-tier(tier)
+  t = unquote(tier)
+  for slot in color-slots
+    s-name = unquote(slot)
+    l-def = unquote(light-defaults[tier + "-" + slot])
+    d-def = unquote(dark-defaults[tier + "-" + slot])
+    l-prop = "--_light-" + s-name
+    d-prop = "--_dark-" + s-name
+    {l-prop} s("var(--light-%s-%s, %s)", t, s-name, l-def)
+    {d-prop} s("var(--dark-%s-%s, %s)", t, s-name, d-def)
+    prop = "--" + s-name
+    {prop} s("light-dark(var(--_light-%s), var(--_dark-%s))", s-name, s-name)
+  --information var(--info)
+  --error var(--failure)
+  --surface-subtle s("color-mix(in oklch, var(--foreground) 5%, var(--background))")
+  --border-color s("color-mix(in oklch, var(--foreground) 14%, var(--background))")
+  --muted s("color-mix(in oklch, var(--foreground) 68%, var(--background))")
+  --focus-ring s("oklch(from var(--highlight) l c h / 0.35)")
+  accent-color var(--highlight)
+  color var(--foreground)
+  background var(--background)
 
-//   &[data-mode="light"]
-//     --foreground var(--light-foreground)
-//     --foreground-color var(--light-foreground-color)
-//     --background var(--light-background)
-//     --background-color var(--light-background-color)
-//     --highlight var(--light-highlight)
-//     --highlight-color var(--light-highlight-color)
-//     --accent var(--light-accent)
-//     --accent-color var(--light-accent-color)
+@layer semantic
+  body, :host
+    color var(--foreground, currentColor)
+    background var(--background, Canvas)
 
-//   &[data-mode="dark"]
-//     --foreground var(--dark-foreground)
-//     --foreground-color var(--dark-foreground-color)
-//     --background var(--dark-background)
-//     --background-color var(--dark-background-color)
-//     --highlight var(--dark-highlight)
-//     --highlight-color var(--dark-highlight-color)
-//     --accent var(--dark-accent)
-//     --accent-color var(--dark-accent-color)
+  [data-mode="light"],
+  [data-mode="dark"],
+  :host([data-mode="light"]),
+  :host([data-mode="dark"])
+    color var(--foreground, currentColor)
+    background var(--background, Canvas)
 
-//   body
-//     color var(--foreground-color)
-//     background var(--background)
+  .primary
+    apply-tier("primary")
+
+  .secondary
+    apply-tier("secondary")
+
+  .tertiary
+    apply-tier("tertiary")
+
+  ::selection
+    background s("color-mix(in oklch, var(--highlight, AccentColor) 25%, transparent)")
+    color var(--foreground, currentColor)
+
+  :focus-visible
+    outline 2px solid var(--highlight, AccentColor)
+    outline-offset 2px

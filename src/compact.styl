@@ -1,0 +1,14 @@
+@require "./mixins/layers"
+
+@layer utilities
+  form
+    gap var(--cluster-gap, 0.75rem)
+
+    button
+      font-size inherit
+      line-height inherit
+      min-width 6rem
+      padding-inline calc(2 * var(--quantum, 0.25rem))
+      padding-block calc(2 * var(--quantum, 0.25rem))
+      background var(--background, Canvas)
+      color var(--highlight, AccentColor)

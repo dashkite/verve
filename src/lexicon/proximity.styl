@@ -1,3 +1,13 @@
-:root, :host
-  --gap 1rem
-  --padding 1rem
+@require "../mixins/layers"
+
+@layer lexicon
+  :root
+    --space-unit s("min(var(--quantum), 2lvw)")
+    --copy-margin s("calc(4 * var(--quantum))")
+    --cluster-gap s("calc(3 * var(--quantum))")
+    --grid-gap s("calc(4 * var(--quantum))")
+    --surface-padding s("calc(4 * var(--quantum))")
+    --copy-max-width 65ch
+    --copy-min-width min-content
+    --gap var(--grid-gap)
+    --padding var(--surface-padding)

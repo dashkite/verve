@@ -1,0 +1,29 @@
+@require "./mixins/layers"
+
+@keyframes spinner
+  0%
+    transform rotate(0deg)
+  100%
+    transform rotate(360deg)
+
+@layer utilities
+  .loading, .waiting
+    display flex
+    flex-wrap nowrap
+    justify-content center
+    align-items center
+
+    &::before
+      content ""
+      display inline-block
+      position relative
+      height 24px
+      width 24px
+      animation 0.6s linear infinite spinner
+      border 3px solid
+      border-top-color var(--accent, currentColor)
+      border-right-color var(--accent, currentColor)
+      border-left-color var(--accent, currentColor)
+      border-bottom-color var(--background, transparent)
+      border-radius 50%
+      opacity inherit

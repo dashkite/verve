@@ -1,0 +1,47 @@
+textarea
+  display inline-block
+  width 100%
+  font-family var(--copy-font, system-ui, -apple-system, sans-serif)
+  font-size var(--default-copy-font-size, 1rem)
+  line-height var(--default-copy-line-height, 1.5rem)
+  padding-block calc(2 * var(--quantum, 0.25rem))
+  padding-inline calc(3 * var(--quantum, 0.25rem))
+  border-radius var(--radius-control, 0.25rem)
+  border var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
+  color var(--foreground, currentColor)
+  background var(--background, Canvas)
+  max-width var(--copy-max-width, 65ch)
+  height 4lh
+
+  &:invalid
+    border-color var(--warning, orange)
+
+  &:focus, &:focus-visible
+    outline none
+    border-color var(--highlight, AccentColor)
+    box-shadow 0 0 0 3px s("var(--focus-ring, oklch(from var(--highlight, AccentColor) l c h / 0.35))")
+
+  &:disabled
+    opacity 0.5
+    cursor not-allowed
+
+  &.shortest
+    height 1lh
+  &.shorter
+    height 2lh
+  &.short
+    height 3lh
+  &.long
+    height 8lh
+  &.longer
+    height 12lh
+  &.longest
+    height 16lh
+
+  &:-webkit-autofill,
+  &:-webkit-autofill:hover,
+  &:-webkit-autofill:focus
+    border var(--border-width, 1px) solid var(--highlight, AccentColor)
+    -webkit-text-fill-color var(--foreground, currentColor)
+    -webkit-box-shadow 0 0 0px 1000px var(--background) inset
+    transition background-color 5000s ease-in-out 0s

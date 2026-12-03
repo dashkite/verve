@@ -1,1 +1,26 @@
-// todo
+@require "../mixins/layers"
+
+@layer utilities
+  .heading
+    font-family var(--heading-font, system-ui, -apple-system, sans-serif)
+    font-size var(--default-heading-font-size, 1.7rem)
+    line-height var(--default-heading-line-height, 2rem)
+
+  .copy
+    font-family var(--copy-font, system-ui, -apple-system, sans-serif)
+    font-size var(--default-copy-font-size, 1rem)
+    line-height var(--default-copy-line-height, 1.5rem)
+    max-inline-size var(--copy-max-width, 65ch)
+
+  .chrome
+    font-family var(--chrome-font, var(--copy-font, system-ui, -apple-system, sans-serif))
+    font-size var(--default-chrome-font-size, 1.1375rem)
+    line-height var(--default-chrome-line-height, 1.75rem)
+
+  .minion
+    font-family var(--minion-font, system-ui, -apple-system, sans-serif)
+    font-size var(--default-minion-font-size, 0.875rem)
+    line-height var(--default-minion-line-height, 1.25rem)
+
+  .measure
+    max-inline-size var(--copy-max-width, 65ch)

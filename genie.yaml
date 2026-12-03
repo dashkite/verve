@@ -1,20 +1,23 @@
+coffee:
+  targets:
+    - browser
+    - node
+
 stylus:
   targets:
-
     browser:
       - preset: css
         glob:
-          - src/**/*.styl
-
+          - "src/application.styl"
       - preset: js
         glob:
-          - src/**/*.styl
-
+          - "src/**/*.styl"
+          - "!src/application.styl"
     node:
-      - preset: css
-        glob:
-          - src/**/*.styl
-
       - preset: js
         glob:
-          - src/**/*.styl
+          - "src/**/*.styl"
+          - "!src/application.styl"
+
+audit:
+  autonomous: true

@@ -1,13 +1,15 @@
-import assert from "@dashkite/assert"
-import {test, success} from "@dashkite/amen"
+import { test } from "@dashkite/amen"
 import print from "@dashkite/amen-console"
 
+import invariants from "./invariants"
+import lookbook from "./lookbook"
+import purity from "./purity"
+import tokens from "./tokens"
+
 do ->
-
-  print await test "Verve", [
-
-    test "todo"
-
+  await print test "Verve", [
+    tokens()
+    invariants()
+    purity()
+    lookbook()
   ]
-
-  process.exit if success then 0 else 1

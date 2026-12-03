@@ -1,0 +1,24 @@
+select
+  display inline-block
+  width 100%
+  font-family var(--copy-font, system-ui, -apple-system, sans-serif)
+  font-size var(--default-copy-font-size, 1rem)
+  line-height var(--default-copy-line-height, 1.5rem)
+  border-radius var(--radius-control, 0.25rem)
+  border var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
+  color var(--foreground, currentColor)
+  background-color var(--background, Canvas)
+  padding-block calc(2 * var(--quantum, 0.25rem))
+  padding-inline calc(3 * var(--quantum, 0.25rem))
+
+  &:invalid
+    border-color var(--warning, orange)
+
+  &:focus, &:focus-visible
+    outline none
+    border-color var(--highlight, AccentColor)
+    box-shadow 0 0 0 3px s("var(--focus-ring, oklch(from var(--highlight, AccentColor) l c h / 0.35))")
+
+  &:disabled
+    opacity 0.5
+    cursor not-allowed

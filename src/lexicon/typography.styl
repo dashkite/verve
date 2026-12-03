@@ -1,56 +1,70 @@
-@property --container-range
-  syntax "<number>"
-  inherits: false
+@require "../mixins/layers"
+@require "../mixins/typography"
 
-@property --spacing
-  syntax "<number>"
-  inherits: false
+@layer lexicon
+  :root
+    --quantum 0.25rem
 
-@property --responsiveness
-  syntax "<number>"
-  inherits: false
+    // adapted from https://modernfontstacks.com/
+    --font-stack-system-ui system-ui, sans-serif
+    --font-stack-transitional Charter, "Bitstream Charter", "Sitka Text", Cambria, serif
+    --font-stack-old-style "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif
+    --font-stack-humanist Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif
+    --font-stack-geometric-humanist Avenir, Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif
+    --font-stack-classical-humanist Optima, Candara, "Noto Sans", source-sans-pro, sans-serif
+    --font-stack-neo-grotesque Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans", Arial, sans-serif
+    --font-stack-monospace-slab-serif "Nimbus Mono PS", "Courier New", monospace
+    --font-stack-monospace-code "Dank Mono", "Operator Mono", Inconsolata, "Fira Mono", ui-monospace, "SF Mono", Monaco, "Droid Sans Mono", "Source Code Pro", "Cascadia Code", Menlo, Consolas, "DejaVu Sans Mono", monospace
+    --font-stack-industrial Bahnschrift, "DIN Alternate", "Franklin Gothic Medium", "Nimbus Sans Narrow", sans-serif-condensed, sans-serif
+    --font-stack-rounded-sans ui-rounded, "Hiragino Maru Gothic ProN", Quicksand, Comfortaa, Manjari, "Arial Rounded MT", "Arial Rounded MT Bold", Calibri, source-sans-pro, sans-serif
+    --font-stack-slab-serif Rockwell, "Rockwell Nova", "Roboto Slab", "DejaVu Serif", "Sitka Small", serif
+    --font-stack-antique Superclarendon, "Bookman Old Style", "URW Bookman", "URW Bookman L", "Georgia Pro", Georgia, serif
+    --font-stack-didone Didot, "Bodoni MT", "Noto Serif Display", "URW Palladio L", P052, Sylfaen, serif
+    --font-stack-handwritten "Segoe Print", "Bradley Hand", Chilanka, TSCu_Comic, casual, cursive
 
-@property --relative-lower
-  syntax "<number>"
-  inherits: false
-  
-@property --relative-upper
-  syntax "<number>"
-  inherits: false
-  
-:root, :host
+    // simplified aliases that can be remapped
+    --font-classic var(--font-stack-antique)
+    --font-transitional var(--font-stack-transitional)
+    --font-slab var(--font-stack-slab-serif)
+    --font-system var(--font-stack-system-ui)
+    --font-humanist var(--font-stack-classical-humanist)
+    --font-geometric var(--font-stack-geometric-humanist)
+    --font-modern var(--font-stack-neo-grotesque)
 
-  --copy-margin 1rem
+    // semantic font roles
+    --copy-font var(--font-system)
+    --heading-font var(--copy-font)
+    --brand-font var(--heading-font)
+    --minion-font var(--font-system)
+    --label-font var(--minion-font)
+    --monospace-font var(--font-stack-monospace-code)
+    --base-font var(--copy-font)
 
-  // adapted from https://modernfontstacks.com/
-  --font-stack-system-ui system-ui, sans-serif
-  --font-stack-transitional Charter, Bitstream Charter, Sitka Text, Cambria, serif
-  --font-stack-old-style Iowan Old Style, Palatino Linotype, URW Palladio L, P052, serif
-  --font-stack-humanist Seravek, Gill Sans Nova, Ubuntu, Calibri, DejaVu Sans, source-sans-pro, sans-serif
-  --font-stack-geometric-humanist Avenir, Montserrat, Corbel, URW Gothic, source-sans-pro, sans-serif
-  --font-stack-classical-humanist Optima, Candara, Noto Sans, source-sans-pro, sans-serif
-  --font-stack-neo-grotesque Inter, Roboto, Helvetica Neue, Arial Nova, Nimbus Sans, Arial, sans-serif
-  --font-stack-monospace-slab-serif Nimbus Mono PS, Courier New, monospace
-  --font-stack-monospace-code Dank Mono, Operator Mono, Inconsolata, Fira Mono, ui-monospace, SF Mono,Monaco, Droid Sans Mono, Source Code Pro, Cascadia Code,Menlo, Consolas, DejaVu Sans Mono, monospace
-  --font-stack-industrial Bahnschrift, DIN Alternate, Franklin Gothic Medium, Nimbus Sans Narrow, sans-serif-condensed, sans-serif
-  --font-stack-rounded-sans ui-rounded, Hiragino Maru Gothic ProN, Quicksand, Comfortaa, Manjari, Arial Rounded MT, Arial Rounded MT Bold, Calibri, source-sans-pro, sans-serif
-  --font-stack-slab-serif Rockwell, Rockwell Nova, Roboto Slab, DejaVu Serif, Sitka Small, serif
-  --font-stack-antique Superclarendon, Bookman Old Style, URW Bookman, URW Bookman L, Georgia Pro, Georgia, serif
-  --font-stack-didone Didot, Bodoni MT, Noto Serif Display, URW Palladio L, P052, Sylfaen, serif
-  --font-stack-handwritten Segoe Print, Bradley Hand, Chilanka, TSCu_Comic, casual, cursive
+    // 4-context x 7-level harmonic scales quantized to var(--quantum)
+    quantized-scale("heading", 4.2, 3.8, 0.85, 1)
+    quantized-scale("copy", 3.85, 3.65, 0.55, 1)
+    quantized-scale("chrome", 3.15, 3.0, 0.65, 1)
+    quantized-scale("minion", 3.15, 3.0, 0.55, 1)
 
-  // simplified aliases that can be remapped
-  --font-classic var(--font-stack-antique)
-  --font-transitional var(--font-stack-transitional)
-  --font-slab var(--font-stack-slab-serif)
-  --font-system var(--font-stack-system-ui)
-  --font-humanist var(--font-stack-classical-humanist)
-  --font-geometric var(--font-stack-geometric-humanist)
-  --font-modern var(--font-stack-neo-grotesque)
+    // Vellum / Arbor / Posh compatibility aliases
+    --copy-font-size var(--default-copy-font-size)
+    --copy-line-height var(--default-copy-line-height)
+    --small-font-size var(--small-copy-font-size)
+    --small-line-height var(--small-copy-line-height)
+    --large-font-size var(--large-copy-font-size)
+    --large-line-height var(--large-copy-line-height)
+    --caption-font-size var(--default-minion-font-size)
+    --caption-line-height var(--default-minion-line-height)
 
-  // defaults
-  --heading-font var(--base-font)
-  --copy-font var(--base-font)
-  --label-font var(--font-system)
-
-
+    --first-level-heading-font-size var(--larger-heading-font-size)
+    --first-level-heading-line-height var(--larger-heading-line-height)
+    --second-level-heading-font-size var(--large-heading-font-size)
+    --second-level-heading-line-height var(--large-heading-line-height)
+    --third-level-heading-font-size var(--default-heading-font-size)
+    --third-level-heading-line-height var(--default-heading-line-height)
+    --fourth-level-heading-font-size var(--small-heading-font-size)
+    --fourth-level-heading-line-height var(--small-heading-line-height)
+    --fifth-level-heading-font-size var(--smaller-heading-font-size)
+    --fifth-level-heading-line-height var(--smaller-heading-line-height)
+    --sixth-level-heading-font-size var(--smallest-heading-font-size)
+    --sixth-level-heading-line-height var(--smallest-heading-line-height)

@@ -1,7 +1,7 @@
 import icon from "./icon"
 import layout from "./layout"
 
-export default { 
+export default {
   icon
-  layout 
+  layout
 }

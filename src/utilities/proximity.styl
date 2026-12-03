@@ -1,21 +1,21 @@
-.flow, .grid
-  gap var(--gap)
-  padding var(--padding)
+@require "../mixins/layers"
 
-.coziest
-  --gap 0
+proximity-names = "coziest" "cozier" "cozy" "auto" "roomy" "roomier" "roomiest"
+proximity-multipliers = 1 2 3 4 5 6 8
 
-.cozier
-  --gap 0.25rem
+@layer utilities
+  .flow, .grid, .stack, .cluster
+    gap var(--grid-gap, 1rem)
+    padding var(--surface-padding, 1rem)
 
-.cozy
-  --gap 0.5rem
-
-.roomy
-  --gap 1.5rem
-
-.roomier
-  --gap 2rem
-
-.roomiest
-  --gap 3rem
+  for name, i in proximity-names
+    if name != "auto"
+      m = proximity-multipliers[i]
+      .{name}
+        --space-unit s("min(calc(%s * var(--quantum) / 4), %slvw)", m, m)
+        --copy-margin s("calc(%s * var(--quantum))", m)
+        --cluster-gap s("calc(%s * var(--quantum))", max(1, m - 1))
+        --grid-gap s("calc(%s * var(--quantum))", m)
+        --surface-padding s("calc(%s * var(--quantum))", m)
+        --gap var(--grid-gap)
+        --padding var(--surface-padding)

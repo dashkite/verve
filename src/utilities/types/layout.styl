@@ -1,46 +1,95 @@
-.flow
-  display flex
-  flex-wrap nowrap
+@require "../../mixins/layers"
 
-.wrap
-  flex-wrap wrap
-    
-.grid
-  display grid
-  grid-auto-flow row
-  grid-template-columns repeat(auto-fit, minmax(8rem, 1fr))
+@layer utilities
+  .flow
+    display flex
+    flex-wrap nowrap
 
-.layout
-  height 100%
-  display grid
-  grid-template-columns 1fr
+  .wrap
+    flex-wrap wrap
 
-  > *
-    width 100%
+  .stack
+    display flex
+    flex-direction column
+    gap var(--grid-gap, 1rem)
 
-  &.header
-    & > main
-      grid-row 2
+  .cluster
+    display flex
+    flex-wrap wrap
+    gap var(--cluster-gap, 0.75rem)
+    align-items center
 
-  &.header
-    grid-template-rows auto 1fr
-    justify-content center
-    justify-items center
+  .sidebar
+    display flex
+    flex-wrap wrap
+    gap var(--grid-gap, 1rem)
 
-  &.footer
-    grid-template-rows 1fr auto
-    justify-content center
-    justify-items center
+    & > :first-child
+      inline-size auto
+      flex-basis 16rem
+      max-inline-size 100%
+      flex-grow 1
 
-  &.header.footer
-    grid-template-rows auto 1fr auto
-    justify-content center
-    justify-items center
+    & > :last-child
+      flex-basis 0
+      flex-grow 999
+      min-inline-size 50%
 
-  &.aside
-    grid-template-columns 3fr minmax(8rem, 1fr)
-    & > aside
-      grid-row 1 / -1
+  .switcher
+    display flex
+    flex-wrap wrap
+    gap var(--grid-gap, 1rem)
 
-aside
-  container-type inline-size
+    & > *
+      flex-grow 1
+      flex-basis calc((30rem - 100%) * 999)
+
+  .callout
+    padding var(--surface-padding, 1rem)
+    background s("var(--surface-subtle, color-mix(in oklch, var(--foreground, currentColor) 5%, var(--background, Canvas)))")
+    border var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
+    border-inline-start 4px solid var(--accent, GrayText)
+    border-radius var(--radius-surface, 1.25rem)
+
+  .grid
+    display grid
+    grid-auto-flow row
+    grid-template-columns s("repeat(auto-fit, minmax(min(100%, 12rem), 1fr))")
+    gap var(--grid-gap, 1rem)
+
+  .overflow-auto,
+  .scroll-x
+    overflow-x auto
+    max-inline-size 100%
+
+  .layout
+    min-height 100%
+    display grid
+    grid-template-columns 1fr
+
+    > *
+      width 100%
+
+    &.header
+      grid-template-rows auto 1fr
+      justify-content center
+      justify-items center
+
+      & > main
+        grid-row 2
+
+    &.footer
+      grid-template-rows 1fr auto
+      justify-content center
+      justify-items center
+
+    &.header.footer
+      grid-template-rows auto 1fr auto
+      justify-content center
+      justify-items center
+
+    &.aside
+      grid-template-columns s("repeat(auto-fit, minmax(min(100%, 16rem), 1fr))")
+
+  aside
+    container-type inline-size

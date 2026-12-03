@@ -1,19 +1,21 @@
+@require "../mixins/layers"
+
 border-names = "right" "bottom" "left" "top"
 
-for i in (1..14)
-  result = ()
-  for name, j in border-names
-    if floor(i /( 2 ** j )) % 2 == 1
-      unshift result, name
-  class = join("-", result)
-  .border-{ class }
-    for name in result
-      border-{name} 1px solid var(--accent)
+@layer utilities
+  for i in (1..14)
+    result = ()
+    for name, j in border-names
+      if floor(i / (2 ** j)) % 2 == 1
+        unshift result, name
+    class = join("-", result)
+    .border-{class}
+      for name in result
+        border-{name} var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
 
-.border-all
-  border 1px solid var(--accent)
-  border-radius 0.5rem
+  .border-all
+    border var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
+    border-radius var(--radius-surface, 1.25rem)
 
-.border-none
-  border none
-
+  .border-none
+    border none

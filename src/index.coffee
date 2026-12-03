@@ -1,32 +1,84 @@
+import animations from "./animations"
+import colors from "./colors"
+import compact from "./compact"
+import component from "./component"
+import forms from "./forms"
 import Lexicon from "./lexicon"
-import Utilities from "./utilities"
+import reset from "./reset"
 import Semantic from "./semantic"
+import typography from "./typography"
+import Utilities from "./utilities"
 
-all = [
-  Semantic.reset
-  Lexicon.borders
-  Lexicon.colors
-  Lexicon.proximity
-  Lexicon.typography
-  Semantic.colors
-  Semantic.navigation
-  Semantic.typography
-  Utilities.Types.layout
-  Utilities.Types.icon
+{ icons } = Utilities
+
+color = colors
+
+utilitySheets = [
+  Utilities.admonitions
   Utilities.alignment
   Utilities.borders
   Utilities.colors
-  Utilities.icons
   Utilities.justification
   Utilities.navigation
   Utilities.orientation
   Utilities.proximity
   Utilities.size
   Utilities.typography
+  Utilities.Types.icon
+  Utilities.Types.layout
 ]
 
-export default { 
+utilities = utilitySheets.join "\n"
+
+all = [
+  reset
+  Lexicon.borders
+  Lexicon.colors
+  Lexicon.proximity
+  Lexicon.typography
+  Semantic.colors
+  Semantic.layout
+  Semantic.navigation
+  Semantic.typography
+  forms
+  utilities
+  animations
+]
+
+application = all.join "\n"
+
+export {
   all
-  Utilities
+  animations
+  application
+  color
+  colors
+  compact
+  component
+  forms
+  icons
+  Lexicon
+  reset
   Semantic
+  typography
+  utilities
+  Utilities
+}
+
+export default {
+  all
+  animations
+  application
+  color
+  colors
+  compact
+  component
+  forms
+  icons
+  Lexicon
+  reset
+  Semantic
+  typography
+  utilities
+  Utilities
 }

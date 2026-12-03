@@ -1,47 +1,14 @@
-typography( specifier )
-  if specifier.selectors
-    selectors = join(", ", specifier.selectors)
-    { selectors }
-      --spacing specifier.spacing
-      --responsiveness specifier.responsiveness
-      --scale s("%srem", specifier.scale )
-      --line-height s("round(
-        nearest,
-        calc(
-          var(--lower) +
-          (var(--responsiveness) *
-            (1cqi - var(--container-min))/var(--container-range) *
-            (var(--relative-upper) - var(--relative-lower)))),
-        var(--scale))")
-      line-height var(--line-height)
-      font-size calc(var(--line-height) * var(--spacing))
+scale-levels = smallest smaller small default large larger largest
 
-    for selector, i in specifier.selectors
-      lower = specifier.start * (( 1 + 1/specifier.harmonic ) ** i )
-      upper = specifier.start * (( 1 + 1/specifier.harmonic ) ** ( i + 1 ))
-      { selector }
-        --relative-lower lower * specifier.scale
-        --relative-upper upper * specifier.scale
-        --lower s("calc(var(--scale) * %s)", lower )
-        --upper s("calc(var(--scale) * %s)", upper )
-  else
-    lower = specifier.start
-    upper = specifier.start * ( 1 + 1/specifier.harmonic )
-    --spacing specifier.spacing
-    --responsiveness specifier.responsiveness
-    --scale s("%srem", specifier.scale )
-    --relative-lower lower * specifier.scale
-    --relative-upper upper * specifier.scale
-    --lower s("calc(var(--scale) * %s)", lower )
-    --upper s("calc(var(--scale) * %s)", upper )
-    --line-height s("round(
-      nearest,
-      calc(
-        var(--lower) +
-        (var(--responsiveness) *
-          (1cqi - var(--container-min))/var(--container-range) *
-          (var(--relative-upper) - var(--relative-lower)))),
-      var(--scale))")
-    line-height var(--line-height)
-    font-size calc(var(--line-height) * var(--spacing))
-
+quantized-scale(context, start, harmonic, fill, responsiveness = 1)
+  ctx = unquote(context)
+  for level, i in scale-levels
+    lower = start * ((1 + 1 / harmonic) ** i)
+    upper = start * ((1 + 1 / harmonic) ** (i + 1))
+    velocity = responsiveness * (upper - lower) * 0.25
+    l-fixed = round(lower * 10000) / 10000
+    v-fixed = round(velocity * 10000) / 10000
+    lh-prop = "--" + level + "-" + ctx + "-line-height"
+    fs-prop = "--" + level + "-" + ctx + "-font-size"
+    {lh-prop} s("round(nearest, calc(%s * var(--quantum) + %s * (1cqi - 0.2rem)), var(--quantum))", l-fixed, v-fixed)
+    {fs-prop} s("calc(var(--%s-%s-line-height) * %s)", level, ctx, fill)

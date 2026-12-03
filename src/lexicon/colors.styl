@@ -1,1 +1,47 @@
-// todo
+@require "../mixins/layers"
+@require "../mixins/colors"
+
+@layer lexicon
+  :root
+    for key, val in light-defaults
+      light-prop = "--light-" + key
+      {light-prop} unquote(val)
+
+    for key, val in dark-defaults
+      dark-prop = "--dark-" + key
+      {dark-prop} unquote(val)
+
+    // color-scheme: light dark belongs on :root (not bare :host) so inherited
+    // [data-mode="dark"|"light"] from Light DOM ancestors propagates into
+    // Shadow Roots without :host resetting color-scheme back to OS default.
+    color-scheme light dark
+    accent-color var(--highlight)
+
+  :root, :host, [data-mode="light"], [data-mode="dark"]
+    for key, light-val in light-defaults
+      dark-val = dark-defaults[key]
+      k = unquote(key)
+      prop = "--" + k
+      {prop} s("light-dark(var(--light-%s, %s), var(--dark-%s, %s))", k, unquote(light-val), k, unquote(dark-val))
+
+    for slot in color-slots
+      s-name = unquote(slot)
+      l-def = unquote(light-defaults["primary-" + slot])
+      d-def = unquote(dark-defaults["primary-" + slot])
+      prop = "--" + s-name
+      {prop} s("light-dark(var(--_light-%s, var(--light-primary-%s, %s)), var(--_dark-%s, var(--dark-primary-%s, %s)))", s-name, s-name, l-def, s-name, s-name, d-def)
+
+    --information var(--info)
+    --error var(--failure)
+
+    --surface-subtle s("color-mix(in oklch, var(--foreground) 5%, var(--background))")
+    --border-color s("color-mix(in oklch, var(--foreground) 14%, var(--background))")
+    --muted s("color-mix(in oklch, var(--foreground) 68%, var(--background))")
+    --focus-ring s("oklch(from var(--highlight) l c h / 0.35)")
+    accent-color var(--highlight)
+
+  [data-mode="light"], :host([data-mode="light"])
+    color-scheme light
+
+  [data-mode="dark"], :host([data-mode="dark"])
+    color-scheme dark
