@@ -6,6 +6,14 @@ import forms from "./forms"
 import Lexicon from "./lexicon"
 import reset from "./reset"
 import Semantic from "./semantic"
+import {
+  BorderWidths
+  CornerProfiles
+  SpacingMultipliers
+  buildProximityTokens
+  buildShapeTokens
+  formatThemeCss
+} from "./tokens"
 import typography from "./typography"
 import Utilities from "./utilities"
 
@@ -51,15 +59,21 @@ export {
   all
   animations
   application
+  BorderWidths
+  buildProximityTokens
+  buildShapeTokens
   color
   colors
   compact
   component
+  CornerProfiles
+  formatThemeCss
   forms
   icons
   Lexicon
   reset
   Semantic
+  SpacingMultipliers
   typography
   utilities
   Utilities
@@ -69,15 +83,21 @@ export default {
   all
   animations
   application
+  BorderWidths
+  buildProximityTokens
+  buildShapeTokens
   color
   colors
   compact
   component
+  CornerProfiles
+  formatThemeCss
   forms
   icons
   Lexicon
   reset
   Semantic
+  SpacingMultipliers
   typography
   utilities
   Utilities

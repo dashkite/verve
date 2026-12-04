@@ -17,6 +17,14 @@ HTML5 and Shadow DOM `:host` semantics (`HL3-CORE`).
 - **Document Stylesheet Subpath (`package.json` `exports`)**:
   - [`./application.css`](reference.md#application): Compiled 5-layer
     document CSS (`@layer reset, lexicon, semantic, forms, utilities;`).
+- **Token Mapper Subpath (`package.json` `exports`)**:
+  - [`./tokens`](reference.md#buildproximitytokens): Pure browser- and Node-safe
+    ESM subpath exporting [`SpacingMultipliers`](reference.md#spacingmultipliers),
+    [`CornerProfiles`](reference.md#cornerprofiles),
+    [`BorderWidths`](reference.md#borderwidths),
+    [`buildProximityTokens`](reference.md#buildproximitytokens),
+    [`buildShapeTokens`](reference.md#buildshapetokens), and
+    [`formatThemeCss`](reference.md#formatthemecss).
 - **Root Module Exports (`src/index.coffee`)**:
   - [`reset`](reference.md#reset): `@layer reset` baseline stylesheet string.
   - [`colors`](reference.md#colors) and [`color`](reference.md#color): Light/dark
@@ -51,6 +59,20 @@ HTML5 and Shadow DOM `:host` semantics (`HL3-CORE`).
     matching `application.css`.
   - [`Lexicon`](reference.md#lexicon), [`Semantic`](reference.md#semantic),
     and [`Utilities`](reference.md#utilities): Structured layer namespaces.
+  - [`SpacingMultipliers`](reference.md#spacingmultipliers),
+    [`CornerProfiles`](reference.md#cornerprofiles), and
+    [`BorderWidths`](reference.md#borderwidths): Canonical proximity,
+    concentric corner-profile, and border-width token lookup tables.
+  - [`buildProximityTokens`](reference.md#buildproximitytokens): Pure mapper
+    converting a spacing step (`coziest`..`roomiest`, defaulting to `"auto"`)
+    into orthogonal `:root, :host` proximity custom properties.
+  - [`buildShapeTokens`](reference.md#buildshapetokens): Pure mapper converting
+    a corner profile (`none`..`pill`, defaulting to `"smaller"`) and border
+    width (`none`..`thick`, defaulting to `"hairline"`) into concentric shape
+    custom properties.
+  - [`formatThemeCss`](reference.md#formatthemecss): Pure formatter emitting
+    `:root, :host` CSS custom-property declarations while preserving group/key
+    order and keeping only the first defined `--quantum` declaration.
 
 ## Internal Interfaces
 

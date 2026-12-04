@@ -248,3 +248,119 @@ import { Utilities } from "@dashkite/verve"
 
 assert Utilities.Types.layout.includes ".grid"
 ```
+
+## SpacingMultipliers
+
+$SpacingMultipliers \to multipliers$
+
+Lookup map associating the seven orthogonal proximity steps (`coziest`,
+`cozier`, `cozy`, `auto`, `roomy`, `roomier`, `roomiest`) with integer `--quantum`
+multipliers (`1`, `2`, `3`, `4`, `5`, `6`, `8`). Shared between
+`buildProximityTokens` and `src/utilities/proximity.styl`.
+
+```coffeescript
+import assert from "@dashkite/assert"
+import { SpacingMultipliers } from "@dashkite/verve"
+
+assert.equal SpacingMultipliers.auto, 4
+assert.equal SpacingMultipliers.roomiest, 8
+```
+
+## CornerProfiles
+
+$CornerProfiles \to profiles$
+
+Lookup map defining the seven concentric corner presets (`none`, `smallest`,
+`smaller`, `small`, `round`, `rounder`, `pill`). Each preset maps `{ control,
+interactive, surface }` radius values; inner profiles compute `surface`
+concentrically as `calc(var(--radius-control) + var(--surface-inset))`, while
+`pill` clamps `surface` between `0.75rem` and `1.25rem`.
+
+```coffeescript
+import assert from "@dashkite/assert"
+import { CornerProfiles } from "@dashkite/verve"
+
+assert.equal CornerProfiles.smaller.control, "4px"
+assert.equal CornerProfiles.pill.interactive, "calc(infinity * 1px)"
+```
+
+## BorderWidths
+
+$BorderWidths \to widths$
+
+Lookup map defining the five named border widths (`none`: `"0px"`, `hairline`:
+`"1px"`, `thin`: `"1.5px"`, `medium`: `"2px"`, `thick`: `"3px"`).
+
+```coffeescript
+import assert from "@dashkite/assert"
+import { BorderWidths } from "@dashkite/verve"
+
+assert.equal BorderWidths.hairline, "1px"
+assert.equal BorderWidths.thick, "3px"
+```
+
+## buildProximityTokens
+
+$buildProximityTokens: spacing? \to tokens$
+
+Pure browser- and Node-safe mapper returning the eight orthogonal proximity CSS
+custom properties (`--space-unit`, `--copy-margin`, `--cluster-gap`,
+`--grid-gap`, `--surface-padding`, `--surface-inset`, `--gap`, `--padding`).
+Defaults `spacing` to `"auto"` and falls back to `"auto"` for unrecognized or
+non-own keys.
+
+```coffeescript
+import assert from "@dashkite/assert"
+import { buildProximityTokens } from "@dashkite/verve"
+
+tokens = buildProximityTokens "roomy"
+assert.equal tokens[ "--copy-margin" ], "calc(5 * var(--quantum))"
+assert.equal tokens[ "--cluster-gap" ], "calc(4 * var(--quantum))"
+```
+
+## buildShapeTokens
+
+$buildShapeTokens: corners?, borders? \to tokens$
+
+Pure browser- and Node-safe mapper returning concentric shape and border CSS
+custom properties (`--radius-control`, `--radius-interactive`,
+`--radius-surface`, `--border-width`). Defaults `corners` to `"smaller"` and
+`borders` to `"hairline"`, falling back safely to those defaults for
+unrecognized or non-own keys.
+
+```coffeescript
+import assert from "@dashkite/assert"
+import { buildShapeTokens } from "@dashkite/verve"
+
+tokens = buildShapeTokens "pill", "none"
+assert.equal tokens[ "--radius-interactive" ], "calc(infinity * 1px)"
+assert.equal tokens[ "--border-width" ], "0px"
+```
+
+## formatThemeCss
+
+$formatThemeCss: tokenGroups \to css$
+
+Formats an ordered array of token dictionaries into a pure `:root, :host` CSS
+custom-property block (`:root, :host {\n  --name: value;\n}\n`). Preserves
+group and key insertion order, skips `null` or `undefined` groups and values,
+and deduplicates `--quantum` by emitting only the first defined `--quantum`
+declaration.
+
+```coffeescript
+import assert from "@dashkite/assert"
+import {
+  buildProximityTokens
+  buildShapeTokens
+  formatThemeCss
+} from "@dashkite/verve"
+
+css = formatThemeCss [
+  { "--quantum": "0.25rem" }
+  buildProximityTokens "auto"
+  { "--quantum": "999px" }
+  buildShapeTokens "smaller", "hairline"
+]
+assert css.startsWith ":root, :host {\n  --quantum: 0.25rem;"
+assert !( css.includes "999px" )
+```

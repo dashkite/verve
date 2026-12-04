@@ -1,7 +1,7 @@
 build/browser/src/compact.js: makrRInj
 build/browser/src/lexicon/index.js: WcKbwQlD
 build/browser/src/utilities/colors.js: 0esLPK_j
-build/browser/src/index.js: 299BtU_J
+build/browser/src/index.js: fbHiohYx
 build/browser/src/lexicon/borders.js: Yk9rEa5p
 build/browser/src/semantic/index.js: sc74XJyC
 build/browser/src/semantic/colors.js: NezkLyEx
@@ -46,3 +46,4 @@ build/browser/src/colors.js: wR9SEYuO
 build/browser/src/forms/index.js: lJkRivdv
 build/browser/src/component.js: GYgwbDGf
 build/browser/src/application.css: 2U0afLbF
+build/browser/src/tokens.js: N_ntSQxb
