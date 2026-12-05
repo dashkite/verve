@@ -144,13 +144,14 @@ assert component.includes ":host"
 $compact \to stylesheet$
 
 Opt-in compact density overrides inside `@layer utilities` reducing form gaps
-and tightening action buttons.
+and tightening action buttons to `6rem` (`min-width` and `min-inline-size`).
 
 ```coffeescript
 import assert from "@dashkite/assert"
 import { compact } from "@dashkite/verve"
 
 assert compact.includes "min-width: 6rem"
+assert compact.includes "min-inline-size: 6rem"
 ```
 
 ## icons

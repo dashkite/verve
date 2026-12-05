@@ -24,7 +24,7 @@ form
   & > main, & > section
     display grid
     grid-auto-flow row
-    grid-template-columns s("repeat(auto-fit, minmax(min(100%, var(--_minimum-column-size)), 1fr))")
+    grid-template-columns s("repeat(auto-fit, minmax(min(100%, var(--_minimum-column-size)), var(--_maximum-column-size)))")
     gap var(--_gap-size)
 
 fieldset

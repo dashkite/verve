@@ -370,6 +370,28 @@ runFormsProbe = ( start, baseUrl ) ->
     ( data.ftrRadiosFontSize == data.pFontSize ),
     ".field ending with radio div must not get admonition row styles"
 
+  assert ( Math.abs ( data.wideFormMainLeft - data.wideFormLeft )) <= 1,
+    "form > main must be flush left (#{ data.wideFormMainLeft } vs " +
+    "#{ data.wideFormLeft })"
+  assert ( data.wideFormMainMarginLeft == "0px" ) &&
+    ( data.wideFormMainPaddingLeft == "0px" ),
+    "form > main must not inherit body > main margin/padding"
+  assert ( data.wideSingleColWidth <= 385 ),
+    "single non-prose form field must cap at <= 24rem " +
+    "(got #{ data.wideSingleColWidth }px)"
+  assert ( data.vfMainPaddingLeft == "0px" ) &&
+    ( data.vfMainMarginLeft == "0px" ),
+    "Shadow DOM <main class='field'> must have 0px left padding/margin"
+  assert ( data.wideBtnWidth >= 127 ),
+    "standard form button must honor min-inline-size: 8rem " +
+    "(got #{ data.wideBtnWidth }px)"
+  assert ( data.vfHintBtnWidth < 127 ),
+    "popover hint button must keep min-inline-size: unset"
+  assert ( data.compactBtnWidth <= 97 ) &&
+    ( data.compactBtnMinInlineSize == "96px" ),
+    "compact form button must honor 6rem " +
+    "(got #{ data.compactBtnWidth }px, min=#{ data.compactBtnMinInlineSize })"
+
   for [ label, sf ] in [[ "auto", data.vfAuto ], [ "hint", data.vfHint ]]
     assert sf.isOpen && ( sf.hintW > 0 ) && ( sf.hintH > 0 ),
       "Shadow DOM popover=#{ label } failed to open"

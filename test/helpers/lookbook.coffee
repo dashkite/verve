@@ -576,6 +576,17 @@ buildFormsHtml = ->
           <vellum-field id="vf-auto"></vellum-field>
           <vellum-field id="vf-hint" mode="hint"></vellum-field>
         </main>
+        <section id="wide-form-stage" style="inline-size: 100%; padding: 0;">
+          <form id="wide-form">
+            <main>
+              <vellum-field id="wide-nonprose-field"></vellum-field>
+            </main>
+            <footer>
+              <button id="wide-btn" type="button">Action</button>
+            </footer>
+          </form>
+          <compact-form-probe id="compact-probe"></compact-form-probe>
+        </section>
         <script type="module">
           const { sheetMap } = await (await fetch("/sheets.json")).json();
           const adopt = (root, list) => {
@@ -592,7 +603,7 @@ buildFormsHtml = ->
               adopt(r, [sheetMap.component, sheetMap.forms]);
               const popMode = this.getAttribute("mode") || "auto";
               r.innerHTML = `
-                <main class="field" style="padding:1rem">
+                <main class="field">
                   <div id="hint" popover="${popMode}">
                     Contextual field hint text
                   </div>
@@ -614,7 +625,22 @@ buildFormsHtml = ->
               `;
             }
           }
+          class CompactFormProbe extends HTMLElement {
+            connectedCallback() {
+              if (this.shadowRoot) return;
+              const r = this.attachShadow({ mode: "open" });
+              adopt(r, [sheetMap.component, sheetMap.forms, sheetMap.compact]);
+              r.innerHTML = `
+                <form>
+                  <footer>
+                    <button id="compact-btn" type="button">OK</button>
+                  </footer>
+                </form>
+              `;
+            }
+          }
           customElements.define("vellum-field", VellumField);
+          customElements.define("compact-form-probe", CompactFormProbe);
           window.__formsReady = true;
         </script>
       </body>
@@ -992,6 +1018,16 @@ inspectFormsProbe = ->
   afterP = byId "after-form-p"
   arborCtrl = byId "arbor-field-control"
   ftrRadios = byId "ftr-radios"
+  wideForm = byId "wide-form"
+  wideFormMain = doc.querySelector "#wide-form > main"
+  wideFormMainStyle = gs wideFormMain
+  wideField = byId "wide-nonprose-field"
+  wideBtn = byId "wide-btn"
+  vfAutoSr = ( byId "vf-auto" ).shadowRoot
+  vfMainStyle = gs ( vfAutoSr.querySelector "main.field" )
+  vfHintBtn = vfAutoSr.getElementById "hint-btn"
+  compactBtn = ( byId "compact-probe" ).shadowRoot.getElementById "compact-btn"
+  compactBtnStyle = gs compactBtn
   probeShadow = ( id ) ->
     sr = ( byId id ).shadowRoot
     btn = sr.getElementById "hint-btn"
@@ -1030,6 +1066,17 @@ inspectFormsProbe = ->
   reqCbBorder: ( gs ( byId "lh-req-cb" )).borderColor
   reqRadioBorder: ( gs ( byId "lh-req-radio" )).borderColor
   accentColor: ( gs ( byId "lh-unchecked-cb" )).borderColor
+  wideFormLeft: wideForm.getBoundingClientRect().left
+  wideFormMainLeft: wideFormMain.getBoundingClientRect().left
+  wideFormMainMarginLeft: wideFormMainStyle.marginLeft
+  wideFormMainPaddingLeft: wideFormMainStyle.paddingLeft
+  wideSingleColWidth: wideField.getBoundingClientRect().width
+  wideBtnWidth: wideBtn.getBoundingClientRect().width
+  vfMainPaddingLeft: vfMainStyle.paddingLeft
+  vfMainMarginLeft: vfMainStyle.marginLeft
+  vfHintBtnWidth: vfHintBtn.getBoundingClientRect().width
+  compactBtnWidth: compactBtn.getBoundingClientRect().width
+  compactBtnMinInlineSize: compactBtnStyle.minInlineSize
   vfAuto: probeShadow "vf-auto"
   vfHint: probeShadow "vf-hint"
 
