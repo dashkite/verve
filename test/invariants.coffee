@@ -15,6 +15,7 @@ levels = [
   "largest"
 ]
 tiers = [ "primary", "secondary", "tertiary" ]
+gradientRoles = [ "backdrop", "surface", "interactive" ]
 slots = [
   "background"
   "foreground"
@@ -233,6 +234,29 @@ export default ->
         assert ( css.includes lightVar ), "missing #{ lightVar }"
         assert ( css.includes darkVar ), "missing #{ darkVar }"
         assert ( css.includes pairExpr ), "missing #{ pairExpr }"
+      return
+
+    test "enforces 3-tier x 3-role gradient token symmetry and rebinding", ->
+      css = await readApplicationCss()
+      scenarios = Reverie.generate
+        count: 20
+        seed: 20261205
+        template: Reverie.object
+          tier: Reverie.oneOf tiers...
+          role: Reverie.oneOf gradientRoles...
+      for scenario from scenarios
+        { tier, role } = scenario
+        tierVar = "--#{ tier }-#{ role }-gradient"
+        activeVar = "--#{ role }-gradient"
+        privVar = "--_#{ role }-gradient"
+        defaultExpr = "#{ tierVar }: none;"
+        activeExpr =
+          "#{ activeVar }: var(#{ privVar }, " +
+          "var(--primary-#{ role }-gradient, none));"
+        tierBindExpr = "#{ privVar }: var(#{ tierVar }, none);"
+        assert ( css.includes defaultExpr ), "missing #{ defaultExpr }"
+        assert ( css.includes activeExpr ), "missing #{ activeExpr }"
+        assert ( css.includes tierBindExpr ), "missing #{ tierBindExpr }"
       return
 
   ]

@@ -39,6 +39,7 @@ slots = [
   "warning"
   "failure"
 ]
+gradientRoles = [ "backdrop", "surface", "interactive" ]
 contexts = [ "heading", "copy", "chrome", "minion" ]
 levels = [
   "smallest"
@@ -66,6 +67,9 @@ requiredTokens = [
   "--border-color"
   "--muted"
   "--focus-ring"
+  "--backdrop-gradient"
+  "--surface-gradient"
+  "--interactive-gradient"
   "--heading-font"
   "--brand-font"
   "--copy-font"
@@ -122,6 +126,8 @@ buildTierTokens = ->
       tokens.push "--#{ tier }-#{ slot }"
       for mode in modes
         tokens.push "--#{ mode }-#{ tier }-#{ slot }"
+    for role in gradientRoles
+      tokens.push "--#{ tier }-#{ role }-gradient"
   tokens
 
 buildScaleTokens = ->
@@ -284,6 +290,47 @@ export default ->
           "missing .overflow-auto / .scroll-x layout utilities"
         assert ( css.includes "~ div:last-child:not(:has(input))" ),
           "forms/field ~ div:last-child must exclude form controls"
+
+        for [ name, sheet ] in [
+          [ "Semantic.colors", Semantic.colors ]
+          [ "Semantic.navigation", Semantic.navigation ]
+          [ "Utilities.colors", Utilities.colors ]
+        ]
+          assert !( /background:\s*var\(--background/.test sheet ),
+            "#{ name } must use background-color, not background shorthand"
+        assert !( /(?:^|[;{\s])background\s*:/.test Semantic.navigation ),
+          "Semantic.navigation must not use background shorthand"
+        assert !( /(?:^|[;{\s])background\s*:/.test Utilities.colors ),
+          "Utilities.colors must not use background shorthand"
+
+        assert !( /(?:^|[;{\s])background(?:-color|-image)?\s*:/.test compact ),
+          "compact.styl must not reset button background"
+        assert !( /(?:^|[;{\s])color\s*:/.test compact ),
+          "compact.styl must not reset button color"
+
+        for sel in [
+          "button[type=\"submit\"]"
+          "input[type=\"submit\"]"
+          "button.primary"
+          "a[role=\"button\"].primary"
+          ".button.primary"
+        ]
+          assert ( Semantic.navigation.includes sel ),
+            "missing elevated CTA selector #{ sel } in Semantic.navigation"
+        assert (
+          Semantic.navigation.includes "var(--interactive-gradient, none)"
+        ),
+          "missing --interactive-gradient in Semantic.navigation"
+        assert ( Semantic.navigation.includes "filter: brightness(1.06)" ),
+          "missing brightness filter hover on elevated CTA buttons"
+        assert ( Semantic.layout.includes "var(--surface-gradient, none)" ),
+          "missing --surface-gradient in Semantic.layout"
+        assert ( Semantic.colors.includes "var(--backdrop-gradient, none)" ),
+          "missing --backdrop-gradient in Semantic.colors"
+        assert ( Semantic.colors.includes "background-repeat: no-repeat;" ),
+          "missing background-repeat: no-repeat in Semantic.colors"
+        assert ( Semantic.colors.includes "min(100%, 64rem)" ),
+          "missing background-size 100% min(100%, 64rem) in Semantic.colors"
         return
 
     test "exports shared token mappers via named, default, and subpath", ->

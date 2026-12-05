@@ -2,3 +2,5 @@ node_modules
 build
 .atlas
 pnpm-lock.yaml
+.dust-bunny/
+.agents/teamwork/

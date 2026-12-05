@@ -37,18 +37,19 @@
     padding-block calc(2 * var(--quantum, 0.25rem))
     padding-inline calc(4 * var(--quantum, 0.25rem))
     color var(--highlight, AccentColor)
-    background var(--background, Canvas)
+    background-color var(--background, Canvas)
+    background-image var(--surface-gradient, none)
     border var(--border-width, 1px) solid var(--highlight, AccentColor)
     border-radius var(--radius-interactive, 0.5rem)
     text-decoration none
     cursor pointer
-    transition background-color 0.15s ease, color 0.15s ease, box-shadow 0.2s ease
+    transition background-color 0.15s ease, color 0.15s ease, filter 0.15s ease, box-shadow 0.2s ease
 
     &:visited
       color var(--highlight, AccentColor)
 
     &:hover:not(:disabled)
-      background s("color-mix(in oklch, var(--highlight, AccentColor) 10%, var(--background, Canvas))")
+      background-color s("color-mix(in oklch, var(--highlight, AccentColor) 10%, var(--background, Canvas))")
 
     &:active:not(:disabled)
       box-shadow inset 0 2px 4px s("color-mix(in oklch, var(--foreground, currentColor) 15%, transparent)")
@@ -56,3 +57,20 @@
     &:disabled
       opacity 0.5
       cursor not-allowed
+
+  button[type="submit"],
+  input[type="submit"],
+  button.primary,
+  a[role="button"].primary,
+  .button.primary
+    color var(--background, Canvas)
+    background-color var(--highlight, AccentColor)
+    background-image var(--interactive-gradient, none)
+    border-color var(--highlight, AccentColor)
+
+    &:visited
+      color var(--background, Canvas)
+
+    &:hover:not(:disabled)
+      background-color var(--highlight, AccentColor)
+      filter brightness(1.06)

@@ -11,6 +11,11 @@
       dark-prop = "--dark-" + key
       {dark-prop} unquote(val)
 
+    for tier in "primary" "secondary" "tertiary"
+      for role in "backdrop" "surface" "interactive"
+        grad-prop = "--" + unquote(tier) + "-" + unquote(role) + "-gradient"
+        {grad-prop} none
+
     // color-scheme: light dark belongs on :root (not bare :host) so inherited
     // [data-mode="dark"|"light"] from Light DOM ancestors propagates into
     // Shadow Roots without :host resetting color-scheme back to OS default.
@@ -30,6 +35,11 @@
       d-def = unquote(dark-defaults["primary-" + slot])
       prop = "--" + s-name
       {prop} s("light-dark(var(--_light-%s, var(--light-primary-%s, %s)), var(--_dark-%s, var(--dark-primary-%s, %s)))", s-name, s-name, l-def, s-name, s-name, d-def)
+
+    for role in "backdrop" "surface" "interactive"
+      r = unquote(role)
+      grad-prop = "--" + r + "-gradient"
+      {grad-prop} s("var(--_%s-gradient, var(--primary-%s-gradient, none))", r, r)
 
     --information var(--info)
     --error var(--failure)

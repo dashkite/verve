@@ -13,6 +13,12 @@ apply-tier(tier)
     {d-prop} s("var(--dark-%s-%s, %s)", t, s-name, d-def)
     prop = "--" + s-name
     {prop} s("light-dark(var(--_light-%s), var(--_dark-%s))", s-name, s-name)
+  for role in "backdrop" "surface" "interactive"
+    r = unquote(role)
+    priv-grad = "--_" + r + "-gradient"
+    act-grad = "--" + r + "-gradient"
+    {priv-grad} s("var(--%s-%s-gradient, none)", t, r)
+    {act-grad} s("var(--_%s-gradient)", r)
   --information var(--info)
   --error var(--failure)
   --surface-subtle s("color-mix(in oklch, var(--foreground) 5%, var(--background))")
@@ -21,19 +27,25 @@ apply-tier(tier)
   --focus-ring s("oklch(from var(--highlight) l c h / 0.35)")
   accent-color var(--highlight)
   color var(--foreground)
-  background var(--background)
+  background-color var(--background)
 
 @layer semantic
   body, :host
     color var(--foreground, currentColor)
-    background var(--background, Canvas)
+    background-color var(--background, Canvas)
+    background-image var(--backdrop-gradient, none)
+    background-repeat no-repeat
+    background-size 100% s("min(100%, 64rem)")
 
   [data-mode="light"],
   [data-mode="dark"],
   :host([data-mode="light"]),
   :host([data-mode="dark"])
     color var(--foreground, currentColor)
-    background var(--background, Canvas)
+    background-color var(--background, Canvas)
+    background-image var(--backdrop-gradient, none)
+    background-repeat no-repeat
+    background-size 100% s("min(100%, 64rem)")
 
   .primary
     apply-tier("primary")

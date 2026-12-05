@@ -271,6 +271,27 @@ runCascadeProbe = ( start, baseUrl ) ->
     ( shadows.clusterGap != shadows.formGap ),
     "compact form gap must beat forms regardless of adoption order"
 
+  { gradients } = data
+  assert ( gradients.backdropImg.includes "linear-gradient" ),
+    "backdrop container must layer --backdrop-gradient"
+  assert ( gradients.backdropRepeat == "no-repeat" ),
+    "backdrop container must use background-repeat: no-repeat"
+  assert ( gradients.ctaBg != gradients.neutralBg ),
+    "elevated CTA button must use filled --highlight, not --background"
+  assert ( gradients.ctaFg == tiers.prim.bg ),
+    "elevated CTA button text must use --background"
+  assert ( gradients.ctaImg.includes "linear-gradient" ),
+    "elevated CTA button must layer --interactive-gradient"
+  assert ( gradients.neutralImg.includes "linear-gradient" ),
+    "neutral button must layer --surface-gradient"
+  assert ( gradients.cardImg.includes "linear-gradient" ),
+    "card article must layer --surface-gradient"
+  assert ( gradients.secBtnImg.includes "linear-gradient" ) &&
+    ( gradients.secBtnImg != gradients.neutralImg ),
+    ".secondary must rebind --surface-gradient to secondary tier"
+  assert ( shadows.compactSubmitBg == gradients.ctaBg ),
+    "compact.styl must not clobber elevated submit button background"
+
   assert ( standalone.fg.length > 0 ) && ( standalone.bg.length > 0 ) &&
     ( standalone.subtle.length > 0 ) && ( standalone.focusRing.length > 0 ),
     "standalone Shadow DOM :host must resolve colors without Light DOM CSS"

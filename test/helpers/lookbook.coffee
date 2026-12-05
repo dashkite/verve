@@ -287,6 +287,28 @@ buildCascadeHtml = ->
           <div id="cluster-ref" class="cluster"><span>Ref</span></div>
           <form id="form-ref"><input type="text"></form>
 
+          <div id="grad-probe" class="primary" data-mode="light" style="
+            --primary-backdrop-gradient: linear-gradient(
+              180deg, rgb(240, 244, 255) 0%, rgb(250, 250, 255) 100%
+            );
+            --primary-surface-gradient: linear-gradient(
+              150deg, rgb(255, 255, 255) 0%, rgb(235, 240, 250) 100%
+            );
+            --primary-interactive-gradient: linear-gradient(
+              150deg, rgb(40, 90, 220) 0%, rgb(25, 65, 190) 100%
+            );
+            --secondary-surface-gradient: linear-gradient(
+              150deg, rgb(230, 245, 245) 0%, rgb(210, 230, 235) 100%
+            );
+          ">
+            <button id="grad-neutral-btn" type="button">Neutral</button>
+            <button id="grad-cta-btn" type="submit">Submit</button>
+            <article id="grad-card"><header>Card</header><p>Body</p></article>
+            <section class="secondary">
+              <button id="grad-sec-btn" type="button">Sec</button>
+            </section>
+          </div>
+
           <probe-shadow id="shadow-root-light"></probe-shadow>
           <section data-mode="dark">
             <probe-shadow id="shadow-in-dark"></probe-shadow>
@@ -349,7 +371,9 @@ buildCascadeHtml = ->
               if (this.shadowRoot) return;
               const r = this.attachShadow({ mode: "open" });
               adopt(r, [sheetMap.component, sheetMap.forms, sheetMap.compact]);
-              r.innerHTML = '<form id="f"><input type="text"></form>';
+              r.innerHTML = '<form id="f"><input type="text">' +
+                '<button id="compact-submit" type="submit">Save</button>' +
+                '</form>';
             }
           }
           customElements.define("probe-shadow", ProbeShadow);
@@ -931,8 +955,20 @@ inspectCascadeMatrix = ->
     orderErrColor: ( gs orderErr ).color
     compactGapA: ( gs ( cA.shadowRoot.getElementById "f" )).gap
     compactGapB: ( gs ( cB.shadowRoot.getElementById "f" )).gap
+    compactSubmitBg: ( gs ( cB.shadowRoot.getElementById "compact-submit" ))
+      .backgroundColor
     clusterGap: ( gs ( byId "cluster-ref" )).gap
     formGap: ( gs ( byId "form-ref" )).gap
+  gradients:
+    backdropImg: ( gs ( byId "grad-probe" )).backgroundImage
+    backdropRepeat: ( gs ( byId "grad-probe" )).backgroundRepeat
+    neutralBg: ( gs ( byId "grad-neutral-btn" )).backgroundColor
+    neutralImg: ( gs ( byId "grad-neutral-btn" )).backgroundImage
+    ctaBg: ( gs ( byId "grad-cta-btn" )).backgroundColor
+    ctaFg: ( gs ( byId "grad-cta-btn" )).color
+    ctaImg: ( gs ( byId "grad-cta-btn" )).backgroundImage
+    cardImg: ( gs ( byId "grad-card" )).backgroundImage
+    secBtnImg: ( gs ( byId "grad-sec-btn" )).backgroundImage
 
 inspectStandaloneShadow = ->
   host = document.getElementById "standalone-host"
