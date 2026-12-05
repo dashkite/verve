@@ -585,6 +585,8 @@ buildFormsHtml = ->
               <button id="wide-btn" type="button">Action</button>
             </footer>
           </form>
+          <vellum-field id="vf-scaled"
+            style="--small-copy-font-size: 19px"></vellum-field>
           <compact-form-probe id="compact-probe"></compact-form-probe>
         </section>
         <script type="module">
@@ -1026,6 +1028,9 @@ inspectFormsProbe = ->
   vfAutoSr = ( byId "vf-auto" ).shadowRoot
   vfMainStyle = gs ( vfAutoSr.querySelector "main.field" )
   vfHintBtn = vfAutoSr.getElementById "hint-btn"
+  vfScaledSr = ( byId "vf-scaled" ).shadowRoot
+  vfScaledErr = vfScaledSr.getElementById "error"
+  vfScaledErrFs = parseFloat ( gs vfScaledErr ).fontSize
   compactBtn = ( byId "compact-probe" ).shadowRoot.getElementById "compact-btn"
   compactBtnStyle = gs compactBtn
   probeShadow = ( id ) ->
@@ -1075,6 +1080,7 @@ inspectFormsProbe = ->
   vfMainPaddingLeft: vfMainStyle.paddingLeft
   vfMainMarginLeft: vfMainStyle.marginLeft
   vfHintBtnWidth: vfHintBtn.getBoundingClientRect().width
+  vfScaledErrFs: vfScaledErrFs
   compactBtnWidth: compactBtn.getBoundingClientRect().width
   compactBtnMinInlineSize: compactBtnStyle.minInlineSize
   vfAuto: probeShadow "vf-auto"

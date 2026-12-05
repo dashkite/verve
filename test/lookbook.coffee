@@ -387,6 +387,9 @@ runFormsProbe = ( start, baseUrl ) ->
     "(got #{ data.wideBtnWidth }px)"
   assert ( data.vfHintBtnWidth < 127 ),
     "popover hint button must keep min-inline-size: unset"
+  assert ( data.vfScaledErrFs == 19 ),
+    "Shadow DOM :host must re-evaluate --small-font-size alias " +
+    "(expected 19px, got #{ data.vfScaledErrFs }px)"
   assert ( data.compactBtnWidth <= 97 ) &&
     ( data.compactBtnMinInlineSize == "96px" ),
     "compact form button must honor 6rem " +

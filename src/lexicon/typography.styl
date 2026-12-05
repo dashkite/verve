@@ -38,13 +38,15 @@
     --minion-font var(--font-system)
     --label-font var(--minion-font)
     --monospace-font var(--font-stack-monospace-code)
-    --base-font var(--copy-font)
 
     // 4-context x 7-level harmonic scales quantized to var(--quantum)
     quantized-scale("heading", 4.2, 3.8, 0.85, 1)
     quantized-scale("copy", 3.85, 3.65, 0.55, 1)
     quantized-scale("chrome", 3.15, 3.0, 0.65, 1)
     quantized-scale("minion", 3.15, 3.0, 0.55, 1)
+
+  :root, :host
+    --base-font var(--copy-font)
 
     // Vellum / Arbor / Posh compatibility aliases
     --copy-font-size var(--default-copy-font-size)

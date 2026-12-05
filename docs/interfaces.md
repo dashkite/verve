@@ -31,7 +31,9 @@ HTML5 and Shadow DOM `:host` semantics (`HL3-CORE`).
     3-tier OKLCH color tokens and `.primary`/`.secondary`/`.tertiary` semantic
     bindings.
   - [`typography`](reference.md#typography): 4-context `--quantum` harmonic
-    scales and classless HTML5 typography bindings.
+    scales and classless HTML5 typography bindings, keeping `quantized-scale`
+    defaults on `:root` while binding `var(...)` compatibility aliases on
+    `:root, :host` for Shadow DOM scale isolation.
   - [`forms`](reference.md#forms): `@layer forms` CSS Grid layouts, controls,
     theme-aware autofill, and Popover revealed-hint styles.
   - [`component`](reference.md#component): Self-contained Shadow DOM `:host`
