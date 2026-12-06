@@ -67,7 +67,8 @@ lhPattern = new RegExp (
 
 fsPattern = new RegExp (
   "--([a-z]+)-([a-z]+)-font-size:\\s*" +
-  "calc\\(var\\(--[a-z]+-[a-z]+-line-height\\)\\s*\\*\\s*([\\d.]+)\\)"
+  "calc\\(\\(([\\d.]+)\\s*\\*\\s*var\\(--quantum\\)\\s*\\+\\s*" +
+  "([\\d.]+)\\s*\\*\\s*\\(1cqi - 0\\.2rem\\)\\)\\s*\\*\\s*([\\d.]+)\\)"
 ), "g"
 
 parseScaleTable = ( css ) ->
@@ -75,12 +76,14 @@ parseScaleTable = ( css ) ->
   for match from css.matchAll lhPattern
     key = "#{ match[ 1 ] }-#{ match[ 2 ] }"
     entries[ key ] ?= {}
-    entries[ key ].lower = Number match[ 3 ]
-    entries[ key ].velocity = Number match[ 4 ]
+    entries[ key ].lhLower = Number match[ 3 ]
+    entries[ key ].lhVelocity = Number match[ 4 ]
   for match from css.matchAll fsPattern
     key = "#{ match[ 1 ] }-#{ match[ 2 ] }"
     entries[ key ] ?= {}
-    entries[ key ].fill = Number match[ 3 ]
+    entries[ key ].fsLower = Number match[ 3 ]
+    entries[ key ].fsVelocity = Number match[ 4 ]
+    entries[ key ].fill = Number match[ 5 ]
   entries
 
 parseQuantumPx = ( css ) ->
@@ -111,6 +114,9 @@ parseProximityTable = ( css ) ->
       clusterGap: extractMult block, "cluster-gap"
       gridGap: extractMult block, "grid-gap"
       surfacePadding: extractMult block, "surface-padding"
+      hasSurfacePaddingBlock: block.includes "--surface-padding-block:"
+      hasHeadingMarginStart: block.includes "--heading-margin-start:"
+      hasHeadingMarginAfter: block.includes "--heading-margin-after:"
   table
 
 parseBorderClasses = ( css ) ->
@@ -121,10 +127,12 @@ parseBorderClasses = ( css ) ->
 
 evaluateMetrics = ( entry, widthPx ) ->
   cqiRem = widthPx / 1600
-  rawPx = ( entry.lower * quantumPx ) +
-    ( entry.velocity * ( cqiRem - 0.2 ) * 16 )
-  lineHeight = roundNearest rawPx, quantumPx
-  fontSize = lineHeight * entry.fill
+  lhRawPx = ( entry.lhLower * quantumPx ) +
+    ( entry.lhVelocity * ( cqiRem - 0.2 ) * 16 )
+  fsRawPx = ( entry.fsLower * quantumPx ) +
+    ( entry.fsVelocity * ( cqiRem - 0.2 ) * 16 )
+  lineHeight = roundNearest lhRawPx, quantumPx
+  fontSize = fsRawPx * entry.fill
   { lineHeight, fontSize }
 
 readApplicationCss = ->
@@ -185,6 +193,19 @@ export default ->
       for name, mult of expectedProximity
         assert ( proximity[ name ].surfacePadding == mult ),
           "#{ name } surface-padding expected #{ mult }x"
+        if name != "auto"
+          assert proximity[ name ].hasSurfacePaddingBlock,
+            "#{ name } missing --surface-padding-block"
+          assert proximity[ name ].hasHeadingMarginStart,
+            "#{ name } missing --heading-margin-start"
+          assert proximity[ name ].hasHeadingMarginAfter,
+            "#{ name } missing --heading-margin-after"
+      assert ( css.includes "--surface-padding-block:" ),
+        "missing --surface-padding-block in application.css"
+      assert ( css.includes "--heading-margin-start:" ),
+        "missing --heading-margin-start in application.css"
+      assert ( css.includes "--heading-margin-after:" ),
+        "missing --heading-margin-after in application.css"
       assert ( css.includes "--surface-inset: var(--surface-padding);" ),
         "missing --surface-inset binding"
       radiusPattern = new RegExp (

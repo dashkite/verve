@@ -1,11 +1,13 @@
 @require "../mixins/layers"
+@require "../mixins/borders"
+@require "../mixins/typography"
 
 @layer semantic
   body
     font-family var(--copy-font, system-ui, -apple-system, sans-serif)
     font-optical-sizing auto
-    font-size var(--default-copy-font-size, 1rem)
-    line-height var(--default-copy-line-height, 1.5rem)
+    font-size var(--_copy-font-size, var(--default-copy-font-size, 1rem))
+    line-height var(--_copy-line-height, var(--default-copy-line-height, 1.5rem))
 
   h1, h2, h3, h4, h5, h6
     font-family var(--heading-font, system-ui, -apple-system, sans-serif)
@@ -14,49 +16,61 @@
     text-wrap balance
 
   h1
-    font-size var(--larger-heading-font-size, 2.975rem)
-    line-height var(--larger-heading-line-height, 3.5rem)
+    font-size var(--_h1-font-size, var(--larger-heading-font-size, 2.975rem))
+    line-height var(--_h1-line-height, var(--larger-heading-line-height, 3.5rem))
 
   h2
-    font-size var(--large-heading-font-size, 2.3375rem)
-    line-height var(--large-heading-line-height, 2.75rem)
+    font-size var(--_h2-font-size, var(--large-heading-font-size, 2.3375rem))
+    line-height var(--_h2-line-height, var(--large-heading-line-height, 2.75rem))
 
   h3
-    font-size var(--default-heading-font-size, 1.7rem)
-    line-height var(--default-heading-line-height, 2rem)
+    font-size var(--_h3-font-size, var(--default-heading-font-size, 1.7rem))
+    line-height var(--_h3-line-height, var(--default-heading-line-height, 2rem))
 
   h4
-    font-size var(--small-heading-font-size, 1.4875rem)
-    line-height var(--small-heading-line-height, 1.75rem)
+    font-size var(--_h4-font-size, var(--small-heading-font-size, 1.4875rem))
+    line-height var(--_h4-line-height, var(--small-heading-line-height, 1.75rem))
 
   h5
-    font-size var(--smaller-heading-font-size, 1.0625rem)
-    line-height var(--smaller-heading-line-height, 1.25rem)
+    font-size var(--_h5-font-size, var(--smaller-heading-font-size, 1.0625rem))
+    line-height var(--_h5-line-height, var(--smaller-heading-line-height, 1.25rem))
 
   h6
-    font-size var(--smallest-heading-font-size, 0.85rem)
-    line-height var(--smallest-heading-line-height, 1rem)
-
-  hgroup > :not(:first-child)
-    margin-block-start var(--quantum, 0.25rem)
-    color var(--muted, GrayText)
-    font-family var(--copy-font, system-ui, -apple-system, sans-serif)
-    font-size var(--large-copy-font-size, 1.125rem)
-    line-height var(--large-copy-line-height, 1.75rem)
-    font-weight 400
+    font-size var(--_h6-font-size, var(--smallest-heading-font-size, 0.85rem))
+    line-height var(--_h6-line-height, var(--smallest-heading-line-height, 1rem))
 
   p, li, blockquote, dd, article, main
     font-family var(--copy-font, system-ui, -apple-system, sans-serif)
-    font-size var(--default-copy-font-size, 1rem)
-    line-height var(--default-copy-line-height, 1.5rem)
+    font-size var(--_copy-font-size, var(--default-copy-font-size, 1rem))
+    line-height var(--_copy-line-height, var(--default-copy-line-height, 1.5rem))
+
+  aside
+    shift-scale(-1)
+    font-size var(--_copy-font-size, var(--default-copy-font-size, 1rem))
+    line-height var(--_copy-line-height, var(--default-copy-line-height, 1.5rem))
 
   p
     text-wrap pretty
     max-inline-size var(--copy-max-width, 65ch)
 
-  h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote, figure, pre, table, details
+  p, ul, ol, dl, blockquote, figure, pre, table, details, hr
     &:not(:first-child)
       margin-block-start var(--copy-margin, 1rem)
+
+  h1, h2, h3, h4, h5, h6, hgroup
+    &:not(:first-child)
+      margin-block-start var(--heading-margin-start, 1.5rem)
+
+  :is(h1, h2, h3, h4, h5, h6, hgroup) + :not(:first-child)
+    margin-block-start var(--heading-margin-after, 0.5rem)
+
+  hgroup > :not(:first-child)
+    margin-block-start var(--quantum, 0.25rem)
+    color var(--muted, GrayText)
+    font-family var(--copy-font, system-ui, -apple-system, sans-serif)
+    font-size var(--_large-copy-font-size, var(--large-copy-font-size, 1.125rem))
+    line-height var(--_large-copy-line-height, var(--large-copy-line-height, 1.75rem))
+    font-weight 400
 
   ul, ol
     margin-inline-start var(--surface-padding, 1rem)
@@ -94,28 +108,40 @@
   dd
     margin-inline-start var(--surface-padding, 1rem)
 
-  header, footer, nav, button, summary
+  header, footer, nav, summary
     font-family var(--chrome-font, var(--copy-font, system-ui, -apple-system, sans-serif))
-    font-size var(--small-chrome-font-size, 0.875rem)
-    line-height var(--small-chrome-line-height, 1.25rem)
+    font-size var(--_small-chrome-font-size, var(--small-chrome-font-size, 0.875rem))
+    line-height var(--_small-chrome-line-height, var(--small-chrome-line-height, 1.25rem))
 
   input, textarea, select
     font-family var(--copy-font, system-ui, -apple-system, sans-serif)
-    font-size var(--default-copy-font-size, 1rem)
-    line-height var(--default-copy-line-height, 1.5rem)
+    font-size var(--_copy-font-size, var(--default-copy-font-size, 1rem))
+    line-height var(--_copy-line-height, var(--default-copy-line-height, 1.5rem))
 
   figcaption, caption, th, label
     font-family var(--minion-font, system-ui, -apple-system, sans-serif)
-    font-size var(--default-minion-font-size, 0.875rem)
-    line-height var(--default-minion-line-height, 1.25rem)
+    font-size var(--_minion-font-size, var(--default-minion-font-size, 0.875rem))
+    line-height var(--_minion-line-height, var(--default-minion-line-height, 1.25rem))
 
   small
     font-family var(--minion-font, system-ui, -apple-system, sans-serif)
-    font-size var(--small-minion-font-size, 0.75rem)
-    line-height var(--small-minion-line-height, 1.25rem)
+    font-size var(--_small-minion-font-size, var(--small-minion-font-size, 0.75rem))
+    line-height var(--_small-minion-line-height, var(--small-minion-line-height, 1.25rem))
 
   figcaption, caption
     color var(--muted, GrayText)
+
+  sub, sup
+    font-size 0.75em
+    line-height 0
+    position relative
+    vertical-align baseline
+
+  sup
+    inset-block-start -0.5em
+
+  sub
+    inset-block-end -0.25em
 
   mark
     background s("color-mix(in oklch, var(--highlight, AccentColor) 25%, transparent)")
@@ -141,6 +167,7 @@
 
   code, samp
     font-size 0.9em
+    line-height 1
     background s("var(--surface-subtle, color-mix(in oklch, var(--foreground, currentColor) 5%, var(--background, Canvas)))")
     padding-inline 0.3em
     padding-block 0.1em
@@ -148,15 +175,20 @@
 
   kbd
     font-size 0.85em
-    padding 0.15em 0.4em
+    line-height 1
+    padding-inline 0.4em
+    padding-block-start s("max(0px, calc(var(--quantum, 0.25rem) - var(--border-width, 1px)))")
+    padding-block-end s("max(0px, calc(var(--quantum, 0.25rem) - var(--border-width, 1px) * 2))")
     border var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
-    border-bottom-width 2px
+    border-block-end-width calc(var(--border-width, 1px) * 2)
     border-radius var(--radius-control, 0.25rem)
     background s("var(--surface-subtle, color-mix(in oklch, var(--foreground, currentColor) 5%, var(--background, Canvas)))")
 
   pre
     overflow-x auto
-    padding var(--surface-padding, 1rem)
+    min-inline-size 0
+    max-inline-size 100%
+    bordered-surface-padding()
     background s("var(--surface-subtle, color-mix(in oklch, var(--foreground, currentColor) 5%, var(--background, Canvas)))")
     border var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
     border-radius var(--radius-surface, 1.25rem)
@@ -166,19 +198,18 @@
     padding 0
     border-radius 0
     overflow-wrap normal
-    font-size var(--small-copy-font-size, 0.825rem)
-    line-height var(--small-copy-line-height, 1.5rem)
+    font-size var(--_small-copy-font-size, var(--small-copy-font-size, 0.825rem))
+    line-height var(--_small-copy-line-height, var(--small-copy-line-height, 1.5rem))
 
   hr
     border none
     border-block-start var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
-    margin-block var(--copy-margin, 1rem)
+    margin-block-end s("max(0px, calc(var(--copy-margin, 1rem) - var(--border-width, 1px)))")
 
   table
     display table
     inline-size 100%
     border-collapse collapse
-    margin-block var(--copy-margin, 1rem)
 
   caption
     text-align start
@@ -186,7 +217,8 @@
 
   th, td
     text-align start
-    padding-block var(--cluster-gap, 0.75rem)
+    padding-block-start var(--cluster-gap, 0.75rem)
+    bordered-side-padding(block-end, "var(--cluster-gap, 0.75rem)")
     padding-inline var(--surface-padding, 1rem)
     border-block-end var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
 
@@ -195,11 +227,12 @@
 
   thead th
     border-block-end-width calc(var(--border-width, 1px) * 2)
+    bordered-side-padding(block-end, "var(--cluster-gap, 0.75rem)", "var(--border-width, 1px) * 2")
 
   details
     border var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
     border-radius var(--radius-surface, 1.25rem)
-    padding var(--surface-padding, 1rem)
+    bordered-surface-padding()
     background s("var(--surface-subtle, color-mix(in oklch, var(--foreground, currentColor) 5%, var(--background, Canvas)))")
 
   summary
@@ -216,7 +249,7 @@
     border-radius var(--radius-surface, 1.25rem)
     background var(--background, Canvas)
     color var(--foreground, currentColor)
-    padding var(--surface-padding, 1rem)
+    bordered-surface-padding()
 
   dialog::backdrop
     background s("oklch(0 0 0 / 0.45)")

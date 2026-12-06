@@ -3,24 +3,24 @@
 @layer utilities
   .heading
     font-family var(--heading-font, system-ui, -apple-system, sans-serif)
-    font-size var(--default-heading-font-size, 1.7rem)
-    line-height var(--default-heading-line-height, 2rem)
+    font-size var(--_h3-font-size, var(--default-heading-font-size, 1.7rem))
+    line-height var(--_h3-line-height, var(--default-heading-line-height, 2rem))
 
   .copy
     font-family var(--copy-font, system-ui, -apple-system, sans-serif)
-    font-size var(--default-copy-font-size, 1rem)
-    line-height var(--default-copy-line-height, 1.5rem)
+    font-size var(--_copy-font-size, var(--default-copy-font-size, 1rem))
+    line-height var(--_copy-line-height, var(--default-copy-line-height, 1.5rem))
     max-inline-size var(--copy-max-width, 65ch)
 
   .chrome
     font-family var(--chrome-font, var(--copy-font, system-ui, -apple-system, sans-serif))
-    font-size var(--default-chrome-font-size, 1.1375rem)
-    line-height var(--default-chrome-line-height, 1.75rem)
+    font-size var(--_chrome-font-size, var(--default-chrome-font-size, 1.1375rem))
+    line-height var(--_chrome-line-height, var(--default-chrome-line-height, 1.75rem))
 
   .minion
     font-family var(--minion-font, system-ui, -apple-system, sans-serif)
-    font-size var(--default-minion-font-size, 0.875rem)
-    line-height var(--default-minion-line-height, 1.25rem)
+    font-size var(--_minion-font-size, var(--default-minion-font-size, 0.875rem))
+    line-height var(--_minion-line-height, var(--default-minion-line-height, 1.25rem))
 
   .measure
     max-inline-size var(--copy-max-width, 65ch)

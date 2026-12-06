@@ -1,17 +1,19 @@
+@require "../mixins/borders"
+
 textarea
   display inline-block
   width 100%
   font-family var(--copy-font, system-ui, -apple-system, sans-serif)
-  font-size var(--default-copy-font-size, 1rem)
-  line-height var(--default-copy-line-height, 1.5rem)
-  padding-block calc(2 * var(--quantum, 0.25rem))
+  font-size var(--_copy-font-size, var(--default-copy-font-size, 1rem))
+  line-height var(--_copy-line-height, var(--default-copy-line-height, 1.5rem))
+  bordered-padding-block(2)
   padding-inline calc(3 * var(--quantum, 0.25rem))
   border-radius var(--radius-control, 0.25rem)
   border var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
   color var(--foreground, currentColor)
   background var(--background, Canvas)
   max-width var(--copy-max-width, 65ch)
-  height 4lh
+  block-size s("calc(4lh + 4 * var(--quantum, 0.25rem))")
 
   &:invalid
     border-color var(--warning, orange)
@@ -26,17 +28,17 @@ textarea
     cursor not-allowed
 
   &.shortest
-    height 1lh
+    block-size s("calc(1lh + 4 * var(--quantum, 0.25rem))")
   &.shorter
-    height 2lh
+    block-size s("calc(2lh + 4 * var(--quantum, 0.25rem))")
   &.short
-    height 3lh
+    block-size s("calc(3lh + 4 * var(--quantum, 0.25rem))")
   &.long
-    height 8lh
+    block-size s("calc(8lh + 4 * var(--quantum, 0.25rem))")
   &.longer
-    height 12lh
+    block-size s("calc(12lh + 4 * var(--quantum, 0.25rem))")
   &.longest
-    height 16lh
+    block-size s("calc(16lh + 4 * var(--quantum, 0.25rem))")
 
   &:-webkit-autofill,
   &:-webkit-autofill:hover,

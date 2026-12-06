@@ -93,6 +93,9 @@ requiredTokens = [
   "--cluster-gap"
   "--grid-gap"
   "--surface-padding"
+  "--surface-padding-block"
+  "--heading-margin-start"
+  "--heading-margin-after"
   "--copy-max-width"
   "--copy-min-width"
   "--gap"
@@ -223,11 +226,32 @@ export default ->
           assert !( sheet.includes "var(--\"" ),
             "found quoted var(--\"...\") in #{ name }"
 
-        assert !( /article:has\([^)]*article\s*>/.test css ),
-          "Stylus mangled article:has(> header, > footer)"
-        assert ( /article:has\([^)]*> header/.test css ) &&
-          ( /article:has\([^)]*> footer/.test css ),
-          "missing article:has(> header) or article:has(> footer)"
+        assert !( Semantic.layout.includes "article:has(" ),
+          "Semantic.layout must not style bare article as card"
+        assert !( Semantic.layout.includes "container-type: inline-size" ),
+          "Semantic.layout must not set default container-type: inline-size"
+        assert ( Utilities.Types.layout.includes ".surface" ) &&
+          ( Utilities.Types.layout.includes "var(--surface-gradient, none)" ) &&
+          ( Utilities.Types.layout.includes "var(--surface-padding, 1rem)" ),
+          "Utilities.Types.layout must emit .surface with gradient and padding"
+        assert ( Utilities.Types.layout.includes ".container" ) &&
+          ( Utilities.Types.layout.includes "container-type: inline-size" ),
+          "Utilities.Types.layout must emit opt-in .container"
+        assert ( Utilities.Types.layout.includes ":not(dialog)" ),
+          "Utilities.Types.layout must preserve dialog margin: auto"
+        for level in [
+          "smallest", "smaller", "small"
+          "large", "larger", "largest"
+        ]
+          assert ( Utilities.size.includes ":host(.#{ level })" ),
+            "Utilities.size missing :host(.#{ level })"
+        subSupRe = /sub,\s*sup\s*\{[^}]*line-height:\s*0/
+        assert ( subSupRe.test Semantic.typography ),
+          "Semantic.typography missing sub/sup line-box safety"
+        assert ( /kbd\s*\{[^}]*line-height:\s*1/.test Semantic.typography ),
+          "Semantic.typography missing kbd line-box safety"
+        assert !( Utilities.borders.includes "--border-width: 0px" ),
+          "Utilities.borders must not set --border-width: 0px on .border-none"
 
         assert !( /input:not\([^)]*:(?:invalid|focus|disabled)/.test css ),
           "Stylus injected pseudo-class inside :not()"
@@ -323,8 +347,6 @@ export default ->
           "missing --interactive-gradient in Semantic.navigation"
         assert ( Semantic.navigation.includes "filter: brightness(1.06)" ),
           "missing brightness filter hover on elevated CTA buttons"
-        assert ( Semantic.layout.includes "var(--surface-gradient, none)" ),
-          "missing --surface-gradient in Semantic.layout"
         assert ( Semantic.colors.includes "var(--backdrop-gradient, none)" ),
           "missing --backdrop-gradient in Semantic.colors"
         assert ( Semantic.colors.includes "background-repeat: no-repeat;" ),

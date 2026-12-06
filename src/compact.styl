@@ -1,4 +1,5 @@
 @require "./mixins/layers"
+@require "./mixins/borders"
 
 @layer utilities
   form
@@ -10,4 +11,4 @@
       min-width 6rem
       min-inline-size 6rem
       padding-inline calc(2 * var(--quantum, 0.25rem))
-      padding-block calc(2 * var(--quantum, 0.25rem))
+      bordered-padding-block(2)

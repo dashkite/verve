@@ -19,3 +19,6 @@ proximity-multipliers = 1 2 3 4 5 6 8
         --surface-padding s("calc(%s * var(--quantum))", m)
         --gap var(--grid-gap)
         --padding var(--surface-padding)
+        --surface-padding-block s("max(0px, calc(var(--surface-padding, 1rem) - var(--border-width, 1px)))")
+        --heading-margin-start s("round(nearest, calc(1.5 * var(--copy-margin, 1rem)), var(--quantum, 0.25rem))")
+        --heading-margin-after s("max(var(--quantum, 0.25rem), round(nearest, calc(0.5 * var(--copy-margin, 1rem)), var(--quantum, 0.25rem)))")

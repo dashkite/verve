@@ -46,13 +46,44 @@ verifySnapshot = ({ snap, hoverBg, themeName, width }) ->
     ( snap.hSizes[ 0 ] < snap.largestH1 ),
     "#{ label }: .smallest/.largest heading scale must bracket h1"
   assert ( snap.hdrSmaller < snap.hdrSmall ) &&
-    ( snap.hdrSmall == snap.hdrBase ),
-    "#{ label }: header.smaller must be < header.small == header"
-  assert ( snap.artFooterBg != snap.artPlainBg ) &&
-    ( snap.artFooterBg == snap.artHeaderBg ),
-    "#{ label }: footer-only article must receive card styling"
+    ( snap.hdrSmall < snap.hdrBase ),
+    "#{ label }: header.smaller < header.small < header"
+  assert ( snap.artHeaderBg == snap.artPlainBg ) &&
+    ( snap.artFooterBg == snap.artPlainBg ),
+    "#{ label }: bare article with header/footer must stay plain"
+  assert ( snap.artSurfaceBg != snap.artPlainBg ),
+    "#{ label }: article.surface must receive card surface styling"
   assert ( snap.artNestedBg == snap.artPlainBg ),
     "#{ label }: outer article with nested footer must stay plain"
+  assert ( snap.h2MarginTop > snap.postH2MarginTop ) &&
+    ( snap.h2MarginTop % 4 == 0 ) &&
+    ( snap.postH2MarginTop % 4 == 0 ),
+    "#{ label }: asymmetric heading margins must be quantum multiples " +
+    "(#{ snap.h2MarginTop } vs #{ snap.postH2MarginTop })"
+  assert ( snap.inlineStrutHeight == snap.inlineStrutLineHeight ),
+    "#{ label }: inline sub/sup/code/kbd expanded paragraph height " +
+    "(#{ snap.inlineStrutHeight } vs #{ snap.inlineStrutLineHeight })"
+  assert ( snap.asideH1 > snap.asideH2 ) &&
+    ( snap.asideH2 > snap.asideH3 ) &&
+    ( snap.asideH1 < snap.hSizes[ 0 ]) &&
+    ( snap.asideP < snap.pFontSize ),
+    "#{ label }: aside must compress all contexts coordinately"
+  assert ( snap.smallH1 > snap.smallH2 ) &&
+    ( snap.smallH2 > snap.smallH3 ) &&
+    ( snap.smallH1 < snap.hSizes[ 0 ]),
+    "#{ label }: .small must compress headings coordinately"
+  assert ( snap.asideShadowInputFs < snap.shadowInputFs ),
+    "#{ label }: aside coordinate compression must pierce Shadow DOM"
+  for [ probeName, p ] in [
+    [ "theme", snap.parity ]
+    [ "0px", snap.borderNoneParity ]
+    [ "3px", snap.borderThickParity ]
+  ]
+    assert (( Math.abs ( p.btn - p.input )) <= 0.5 ) &&
+      (( Math.abs ( p.select - p.input )) <= 0.5 ) &&
+      (( Math.abs ( p.ta - p.input )) <= 0.5 ),
+      "#{ label } (#{ probeName }): control heights must match " +
+      "(btn=#{ p.btn }, input=#{ p.input }, select=#{ p.select }, ta=#{ p.ta })"
   assert ( hoverBg != snap.baseBtnBg ),
     "#{ label }: .button :hover must change background"
   assert ( snap.disabledOpacity == "0.5" ) &&
@@ -331,9 +362,15 @@ runLayoutProbe = ( start, baseUrl, width ) ->
     assert ( rect.w >= 10 ),
       "#{ width }px: ##{ id } collapsed to #{ rect.w }px"
   for id in [ "main-root", "grid-sec", "grid-art", "grid-aside", "sb-aside" ]
-    assert ( snap.rects[ id ].containerType == "inline-size" ),
-      "#{ width }px: ##{ id } lost container-type: inline-size"
+    assert ( snap.rects[ id ].containerType == "normal" ),
+      "#{ width }px: ##{ id } must have default container-type: normal"
+  assert ( snap.narrowContainerType == "inline-size" ),
+    "#{ width }px: #narrow-container (.container) must have " +
+    "container-type: inline-size"
   if width == 1440
+    assert ( snap.containerPFs < snap.viewportPFs ),
+      "1440px: narrow .container p (#{ snap.containerPFs }) must be " +
+      "smaller than viewport p (#{ snap.viewportPFs })"
     assert ( snap.rects[ "sb-aside" ].top == snap.rects[ "sb-section" ].top ),
       "1440px: .sidebar must place aside and section side by side"
     assert ( Math.abs ( snap.narrowTableW - snap.narrowTheadW )) <= 1,
@@ -415,6 +452,16 @@ runFormsProbe = ( start, baseUrl ) ->
     ( data.compactBtnMinInlineSize == "96px" ),
     "compact form button must honor 6rem " +
     "(got #{ data.compactBtnWidth }px, min=#{ data.compactBtnMinInlineSize })"
+  assert ( data.asideLhErrFs < data.lhErrFs ) &&
+    ( data.asideLhErrLh < data.lhErrLh ),
+    "Light DOM .field admonition inside aside must shift font-size " +
+    "and line-height"
+  assert ( data.asideLhRadioPFs < data.lhRadioPFs ) &&
+    ( data.asideLhRadioPLh < data.lhRadioPLh ),
+    "Light DOM radio helper p inside aside must shift font-size " +
+    "and line-height"
+  assert ( data.asideLhHintBtnFs < data.lhHintBtnFs ),
+    "Light DOM popovertarget button inside aside must shift font-size"
 
   for [ label, sf ] in [[ "auto", data.vfAuto ], [ "hint", data.vfHint ]]
     assert sf.isOpen && ( sf.hintW > 0 ) && ( sf.hintH > 0 ),

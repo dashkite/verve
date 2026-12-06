@@ -1,3 +1,5 @@
+@require "../mixins/borders"
+
 form
   display grid
   grid-auto-flow row
@@ -18,7 +20,7 @@ form
     align-items center
     gap var(--cluster-gap, 0.75rem)
     border-top var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
-    padding-block-start var(--surface-padding, 1rem)
+    bordered-side-padding(block-start, "var(--surface-padding, 1rem)")
     padding-inline var(--surface-padding, 1rem)
 
   & > main, & > section
@@ -30,13 +32,13 @@ form
 fieldset
   border var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
   border-radius var(--radius-surface, 1.25rem)
-  padding var(--surface-padding, 1rem)
+  bordered-surface-padding()
   display grid
   gap var(--grid-gap, 1rem)
 
 legend
   font-family var(--minion-font, system-ui, -apple-system, sans-serif)
-  font-size var(--default-minion-font-size, 0.875rem)
-  line-height var(--default-minion-line-height, 1.25rem)
+  font-size var(--_minion-font-size, var(--default-minion-font-size, 0.875rem))
+  line-height var(--_minion-line-height, var(--default-minion-line-height, 1.25rem))
   font-weight 600
   padding-inline var(--quantum, 0.25rem)

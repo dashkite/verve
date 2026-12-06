@@ -1,4 +1,5 @@
 @require "../mixins/layers"
+@require "../mixins/borders"
 
 plain-input = 'input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="reset"], [type="button"])'
 
@@ -6,13 +7,14 @@ plain-input = 'input:not([type="checkbox"], [type="radio"], [type="range"], [typ
   display inline-block
   width 100%
   font-family var(--copy-font, system-ui, -apple-system, sans-serif)
-  font-size var(--default-copy-font-size, 1rem)
-  line-height var(--default-copy-line-height, 1.5rem)
+  font-size var(--_copy-font-size, var(--default-copy-font-size, 1rem))
+  line-height var(--_copy-line-height, var(--default-copy-line-height, 1.5rem))
   border-radius var(--radius-control, 0.25rem)
   border var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
   color var(--foreground, currentColor)
   background-color var(--background, Canvas)
-  padding-block calc(2 * var(--quantum, 0.25rem))
+  min-block-size s("calc(var(--_copy-line-height, var(--default-copy-line-height, 1.5rem)) + 4 * var(--quantum, 0.25rem))")
+  bordered-padding-block(2)
   padding-inline calc(3 * var(--quantum, 0.25rem))
 
 {plain-input}:invalid

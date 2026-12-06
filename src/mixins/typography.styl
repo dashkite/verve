@@ -1,14 +1,73 @@
 scale-levels = smallest smaller small default large larger largest
 
-quantized-scale(context, start, harmonic, fill, responsiveness = 1)
+quantized-scale(context, start, harmonic, fill, responsiveness = 1, round-bias = 0)
   ctx = unquote(context)
+  raw = ()
+  lowers = ()
+  for i in (0..6)
+    val = start * ((1 + harmonic) ** i)
+    push(raw, val)
+    push(lowers, val)
+  for i in 2 1 0
+    lowers[i] = min(lowers[i], lowers[i + 1] - 1)
+  lowers[0] = max(lowers[0], 2)
+  for i in (1..6)
+    lowers[i] = max(lowers[i], lowers[i - 1] + 1)
   for level, i in scale-levels
-    lower = start * ((1 + 1 / harmonic) ** i)
-    upper = start * ((1 + 1 / harmonic) ** (i + 1))
-    velocity = responsiveness * (upper - lower) * 0.25
+    lower = lowers[i]
+    if i < 6
+      upper = lowers[i + 1]
+    else
+      upper = max(raw[6] * (1 + harmonic), lowers[6] + 1)
+    velocity = responsiveness * (upper - lower) * (0.25 / 0.6)
+    b-fixed = round((lower + round-bias) * 10000) / 10000
     l-fixed = round(lower * 10000) / 10000
     v-fixed = round(velocity * 10000) / 10000
     lh-prop = "--" + level + "-" + ctx + "-line-height"
     fs-prop = "--" + level + "-" + ctx + "-font-size"
-    {lh-prop} s("round(nearest, calc(%s * var(--quantum) + %s * (1cqi - 0.2rem)), var(--quantum))", l-fixed, v-fixed)
-    {fs-prop} s("calc(var(--%s-%s-line-height) * %s)", level, ctx, fill)
+    {lh-prop} s("round(nearest, calc(%s * var(--quantum) + %s * (1cqi - 0.2rem)), var(--quantum))", b-fixed, v-fixed)
+    {fs-prop} s("calc((%s * var(--quantum) + %s * (1cqi - 0.2rem)) * %s)", l-fixed, v-fixed, fill)
+
+clamp-level(idx)
+  scale-levels[max(0, min(6, idx))]
+
+shift-scale(delta)
+  h1-lvl = clamp-level(5 + delta)
+  h2-lvl = clamp-level(4 + delta)
+  h3-lvl = clamp-level(3 + delta)
+  h4-lvl = clamp-level(2 + delta)
+  h5-lvl = clamp-level(1 + delta)
+  h6-lvl = clamp-level(0 + delta)
+  base-lvl = clamp-level(3 + delta)
+  small-lvl = clamp-level(2 + delta)
+  large-lvl = clamp-level(4 + delta)
+
+  --_h1-font-size s("var(--%s-heading-font-size)", h1-lvl)
+  --_h1-line-height s("var(--%s-heading-line-height)", h1-lvl)
+  --_h2-font-size s("var(--%s-heading-font-size)", h2-lvl)
+  --_h2-line-height s("var(--%s-heading-line-height)", h2-lvl)
+  --_h3-font-size s("var(--%s-heading-font-size)", h3-lvl)
+  --_h3-line-height s("var(--%s-heading-line-height)", h3-lvl)
+  --_h4-font-size s("var(--%s-heading-font-size)", h4-lvl)
+  --_h4-line-height s("var(--%s-heading-line-height)", h4-lvl)
+  --_h5-font-size s("var(--%s-heading-font-size)", h5-lvl)
+  --_h5-line-height s("var(--%s-heading-line-height)", h5-lvl)
+  --_h6-font-size s("var(--%s-heading-font-size)", h6-lvl)
+  --_h6-line-height s("var(--%s-heading-line-height)", h6-lvl)
+
+  --_copy-font-size s("var(--%s-copy-font-size)", base-lvl)
+  --_copy-line-height s("var(--%s-copy-line-height)", base-lvl)
+  --_small-copy-font-size s("var(--%s-copy-font-size)", small-lvl)
+  --_small-copy-line-height s("var(--%s-copy-line-height)", small-lvl)
+  --_large-copy-font-size s("var(--%s-copy-font-size)", large-lvl)
+  --_large-copy-line-height s("var(--%s-copy-line-height)", large-lvl)
+
+  --_chrome-font-size s("var(--%s-chrome-font-size)", base-lvl)
+  --_chrome-line-height s("var(--%s-chrome-line-height)", base-lvl)
+  --_small-chrome-font-size s("var(--%s-chrome-font-size)", small-lvl)
+  --_small-chrome-line-height s("var(--%s-chrome-line-height)", small-lvl)
+
+  --_minion-font-size s("var(--%s-minion-font-size)", base-lvl)
+  --_minion-line-height s("var(--%s-minion-line-height)", base-lvl)
+  --_small-minion-font-size s("var(--%s-minion-font-size)", small-lvl)
+  --_small-minion-line-height s("var(--%s-minion-line-height)", small-lvl)

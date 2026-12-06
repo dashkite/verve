@@ -1,4 +1,5 @@
 @require "../mixins/layers"
+@require "../mixins/borders"
 
 border-names = "right" "bottom" "left" "top"
 
@@ -12,10 +13,20 @@ border-names = "right" "bottom" "left" "top"
     .border-{class}
       for name in result
         border-{name} var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
+      if "top" in result
+        bordered-side-padding(block-start, "var(--surface-padding, 1rem)")
+      if "bottom" in result
+        bordered-side-padding(block-end, "var(--surface-padding, 1rem)")
 
   .border-all
     border var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
     border-radius var(--radius-surface, 1.25rem)
+    bordered-surface-padding()
 
   .border-none
     border none
+
+  .surface.border-none,
+  .callout.border-none,
+  .border-all.border-none
+    padding-block var(--surface-padding, 1rem)

@@ -164,11 +164,24 @@ buildLookbookHtml = ( themeName ) ->
           <div id="size-smallest" class="smallest">
             <h1>Smallest H1</h1><p>Smallest copy</p>
           </div>
-          <div id="size-small" class="small"><p>Small copy</p></div>
+          <div id="size-small" class="small">
+            <h1>Small H1</h1>
+            <h2>Small H2</h2>
+            <h3>Small H3</h3>
+            <p>Small copy</p>
+          </div>
           <div id="size-large" class="large"><p>Large copy</p></div>
           <div id="size-largest" class="largest">
             <h1>Largest H1</h1><p>Largest copy</p>
           </div>
+          <section id="rhythm-probe">
+            <p>Intro paragraph before heading.</p>
+            <h2 id="rhythm-h2">Rhythm Heading</h2>
+            <p id="post-h2-p">Paragraph immediately after heading.</p>
+            <p id="inline-strut-p">
+              A <sup>1</sup> <sub>2</sub> <code>x</code> <kbd>K</kbd>
+            </p>
+          </section>
           <section class="secondary" id="tier-secondary">
             <p>Secondary surface section</p>
           </section>
@@ -190,6 +203,11 @@ buildLookbookHtml = ( themeName ) ->
           <article id="art-plain">
             <p>Plain article</p>
           </article>
+          <article id="art-surface" class="surface">
+            <header><strong>Surface Article</strong></header>
+            <p>Surface card body</p>
+            <footer><small>Surface card footer</small></footer>
+          </article>
           <article id="art-nested">
             <p>Outer plain article</p>
             <article>
@@ -197,7 +215,11 @@ buildLookbookHtml = ( themeName ) ->
             </article>
           </article>
           <aside id="side-aside">
+            <h1>Aside H1</h1>
+            <h2>Aside H2</h2>
+            <h3>Aside H3</h3>
             <p>Aside container</p>
+            <lookbook-field id="aside-shadow-field"></lookbook-field>
           </aside>
           <table id="tables">
             <caption>Metrics Table</caption>
@@ -241,6 +263,28 @@ buildLookbookHtml = ( themeName ) ->
               <button type="submit">Submit</button>
             </footer>
           </form>
+          <section id="parity-probes">
+            <div id="parity-default" class="cluster">
+              <button id="parity-btn" type="button">Action</button>
+              <input id="parity-input" type="text" value="Hello">
+              <select id="parity-select"><option>One</option></select>
+              <textarea id="parity-textarea" class="shortest">1</textarea>
+            </div>
+            <div id="border-none-probe" class="cluster"
+              style="--border-width: 0px;">
+              <button id="bn-btn" type="button">Action</button>
+              <input id="bn-input" type="text" value="Hello">
+              <select id="bn-select"><option>One</option></select>
+              <textarea id="bn-textarea" class="shortest">1</textarea>
+            </div>
+            <div id="border-thick-probe" class="cluster"
+              style="--border-width: 3px;">
+              <button id="bt-btn" type="button">Action</button>
+              <input id="bt-input" type="text" value="Hello">
+              <select id="bt-select"><option>One</option></select>
+              <textarea id="bt-textarea" class="shortest">1</textarea>
+            </div>
+          </section>
           <lookbook-field id="shadow-field"></lookbook-field>
         </main>
         <footer><small>Footer chrome</small></footer>
@@ -303,7 +347,9 @@ buildCascadeHtml = ->
           ">
             <button id="grad-neutral-btn" type="button">Neutral</button>
             <button id="grad-cta-btn" type="submit">Submit</button>
-            <article id="grad-card"><header>Card</header><p>Body</p></article>
+            <article id="grad-card" class="surface">
+              <header>Card</header><p>Body</p>
+            </article>
             <section class="secondary">
               <button id="grad-sec-btn" type="button">Sec</button>
             </section>
@@ -450,6 +496,11 @@ buildLayoutHtml = ->
           <h5>Heading 5</h5>
           <h6>Heading 6</h6>
           <p id="long-url-p">Visit #{ longUrl } right now.</p>
+          <p id="viewport-p">Viewport copy</p>
+          <div id="narrow-container" class="container"
+            style="inline-size: min(100%, 320px);">
+            <p id="container-p">Container copy</p>
+          </div>
           <p><a id="long-url-a" href="#a">#{ longUrl }</a></p>
           <p><code id="long-code">#{ longCode }</code></p>
           <pre id="pre-block"><code>const x = "#{ longUrl }";</code></pre>
@@ -545,10 +596,11 @@ buildFormsHtml = ->
                 <div id="lh-hint" popover="auto">Light auto hint</div>
                 <div>
                   <label for="lh-text">Text</label>
-                  <button type="button" popovertarget="lh-hint">?</button>
+                  <button id="lh-hint-btn" type="button"
+                    popovertarget="lh-hint">?</button>
                 </div>
                 <input id="lh-text" type="text" value="abc">
-                <div class="error">Err</div>
+                <div id="lh-err" class="error">Err</div>
               </div>
               <input id="lh-email" type="email" value="a@b.c">
               <input id="lh-url" type="url" value="https://a.b">
@@ -562,7 +614,7 @@ buildFormsHtml = ->
                 <label>
                   <input id="lh-r1" type="radio" name="r1" checked> Radio A
                 </label>
-                <p>Helper text</p>
+                <p id="lh-radio-p">Helper text</p>
                 <label>
                   <input id="lh-r2" type="radio" name="r1"> Radio B
                 </label>
@@ -611,6 +663,24 @@ buildFormsHtml = ->
           </form>
           <vellum-field id="vf-scaled"
             style="--small-copy-font-size: 19px"></vellum-field>
+          <aside id="aside-form-probe">
+            <div class="field">
+              <div id="aside-lh-hint" popover="auto">Aside auto hint</div>
+              <div>
+                <label for="aside-lh-text">Aside Text</label>
+                <button id="aside-lh-hint-btn" type="button"
+                  popovertarget="aside-lh-hint">?</button>
+              </div>
+              <input id="aside-lh-text" type="text" value="abc">
+              <div id="aside-lh-err" class="error">Aside Err</div>
+            </div>
+            <div id="aside-lh-radios">
+              <label>
+                <input type="radio" name="ar" checked> Aside Radio
+              </label>
+              <p id="aside-lh-radio-p">Aside helper text</p>
+            </div>
+          </aside>
           <compact-form-probe id="compact-probe"></compact-form-probe>
         </section>
         <script type="module">
@@ -800,6 +870,8 @@ inspectDomSnapshot = ->
   shadowRoot = shadowHost.shadowRoot
   shadowSection = shadowRoot.querySelector "section.secondary"
   shadowInput = shadowRoot.querySelector "input"
+  asideShadowHost = doc.querySelector "#aside-shadow-field"
+  asideShadowInput = asideShadowHost.shadowRoot.querySelector "input"
   hintBtn = shadowRoot.querySelector "button[popovertarget='hint']"
   hintBox = shadowRoot.querySelector "#hint"
   errBox = shadowRoot.querySelector ".error"
@@ -812,6 +884,9 @@ inspectDomSnapshot = ->
   window.__baseBtnBg = btnLinkStyle.backgroundColor
   smallCopyVar = ( rootStyle.getPropertyValue "--small-copy-font-size" ).trim()
   smallFontVar = ( rootStyle.getPropertyValue "--small-font-size" ).trim()
+  measureHeight = ( sel ) ->
+    ( doc.querySelector sel ).getBoundingClientRect().height
+  inlineStrutStyle = getStyle "#inline-strut-p"
   {
     overflow: root.scrollWidth > window.innerWidth
     scrollWidth: root.scrollWidth
@@ -830,12 +905,20 @@ inspectDomSnapshot = ->
     largestP: parseFloat ( getStyle "#size-largest p" ).fontSize
     smallestH1: parseFloat ( getStyle "#size-smallest h1" ).fontSize
     largestH1: parseFloat ( getStyle "#size-largest h1" ).fontSize
+    smallH1: parseFloat ( getStyle "#size-small h1" ).fontSize
+    smallH2: parseFloat ( getStyle "#size-small h2" ).fontSize
+    smallH3: parseFloat ( getStyle "#size-small h3" ).fontSize
+    asideH1: parseFloat ( getStyle "#side-aside h1" ).fontSize
+    asideH2: parseFloat ( getStyle "#side-aside h2" ).fontSize
+    asideH3: parseFloat ( getStyle "#side-aside h3" ).fontSize
+    asideP: parseFloat ( getStyle "#side-aside p" ).fontSize
     hdrBase: parseFloat ( getStyle "body > header" ).fontSize
     hdrSmall: parseFloat ( getStyle "#hdr-small" ).fontSize
     hdrSmaller: parseFloat ( getStyle "#hdr-smaller" ).fontSize
     artHeaderBg: ( getStyle "#card-article" ).backgroundColor
     artFooterBg: ( getStyle "#art-footer-only" ).backgroundColor
     artPlainBg: ( getStyle "#art-plain" ).backgroundColor
+    artSurfaceBg: ( getStyle "#art-surface" ).backgroundColor
     artNestedBg: ( getStyle "#art-nested" ).backgroundColor
     baseBtnBg: btnLinkStyle.backgroundColor
     disabledOpacity: btnDisStyle.opacity
@@ -853,6 +936,9 @@ inspectDomSnapshot = ->
     hasBadAutofill
     shadowSecBg: ( getComputedStyle shadowSection ).backgroundColor
     shadowInputFont: ( getComputedStyle shadowInput ).fontFamily
+    shadowInputFs: parseFloat ( getComputedStyle shadowInput ).fontSize
+    asideShadowInputFs:
+      parseFloat ( getComputedStyle asideShadowInput ).fontSize
     inputRadius: inputStyle.borderRadius
     shadowInputRadius: ( getComputedStyle shadowInput ).borderRadius
     hintOpen
@@ -860,6 +946,25 @@ inspectDomSnapshot = ->
     hintHeight: hintRect.height
     hintFontSize: parseFloat ( getComputedStyle hintBox ).fontSize
     errorFontSize: parseFloat ( getComputedStyle errBox ).fontSize
+    h2MarginTop: parseFloat ( getStyle "#rhythm-h2" ).marginTop
+    postH2MarginTop: parseFloat ( getStyle "#post-h2-p" ).marginTop
+    inlineStrutHeight: measureHeight "#inline-strut-p"
+    inlineStrutLineHeight: parseFloat inlineStrutStyle.lineHeight
+    parity:
+      btn: measureHeight "#parity-btn"
+      input: measureHeight "#parity-input"
+      select: measureHeight "#parity-select"
+      ta: measureHeight "#parity-textarea"
+    borderNoneParity:
+      btn: measureHeight "#bn-btn"
+      input: measureHeight "#bn-input"
+      select: measureHeight "#bn-select"
+      ta: measureHeight "#bn-textarea"
+    borderThickParity:
+      btn: measureHeight "#bt-btn"
+      input: measureHeight "#bt-input"
+      select: measureHeight "#bt-select"
+      ta: measureHeight "#bt-textarea"
   }
 
 inspectSheetParsing = ->
@@ -1020,10 +1125,17 @@ inspectLayoutMatrix = ->
   innerWidth: window.innerWidth
   scrollWidth: root.scrollWidth
   overflow: root.scrollWidth > window.innerWidth
+  narrowContainerEl = doc.getElementById "narrow-container"
+  narrowContainerStyle = getComputedStyle narrowContainerEl
+  containerPStyle = getComputedStyle ( doc.getElementById "container-p" )
+  viewportPStyle = getComputedStyle ( doc.getElementById "viewport-p" )
   narrowTableW: narrowTable.getBoundingClientRect().width
   narrowTheadW: narrowThead.getBoundingClientRect().width
   wideFigureScrollW: wideWrap.scrollWidth
   wideFigureClientW: wideWrap.clientWidth
+  narrowContainerType: narrowContainerStyle.containerType
+  containerPFs: parseFloat containerPStyle.fontSize
+  viewportPFs: parseFloat viewportPStyle.fontSize
   headings: headings
   rects: rects
 
@@ -1119,6 +1231,16 @@ inspectFormsProbe = ->
   vfScaledErrFs: vfScaledErrFs
   compactBtnWidth: compactBtn.getBoundingClientRect().width
   compactBtnMinInlineSize: compactBtnStyle.minInlineSize
+  lhErrFs: parseFloat ( gs ( byId "lh-err" )).fontSize
+  lhErrLh: parseFloat ( gs ( byId "lh-err" )).lineHeight
+  asideLhErrFs: parseFloat ( gs ( byId "aside-lh-err" )).fontSize
+  asideLhErrLh: parseFloat ( gs ( byId "aside-lh-err" )).lineHeight
+  lhRadioPFs: parseFloat ( gs ( byId "lh-radio-p" )).fontSize
+  lhRadioPLh: parseFloat ( gs ( byId "lh-radio-p" )).lineHeight
+  asideLhRadioPFs: parseFloat ( gs ( byId "aside-lh-radio-p" )).fontSize
+  asideLhRadioPLh: parseFloat ( gs ( byId "aside-lh-radio-p" )).lineHeight
+  lhHintBtnFs: parseFloat ( gs ( byId "lh-hint-btn" )).fontSize
+  asideLhHintBtnFs: parseFloat ( gs ( byId "aside-lh-hint-btn" )).fontSize
   vfAuto: probeShadow "vf-auto"
   vfHint: probeShadow "vf-hint"
 

@@ -1,0 +1,9 @@
+bordered-padding-block(quanta)
+  padding-block s("max(0px, calc(%s * var(--quantum, 0.25rem) - var(--border-width, 1px)))", quanta)
+
+bordered-side-padding(side, expr, border-expr = "var(--border-width, 1px)")
+  padding-{side} s("max(0px, calc(%s - %s))", unquote(expr), unquote(border-expr))
+
+bordered-surface-padding()
+  padding-block s("max(0px, calc(var(--surface-padding, 1rem) - var(--border-width, 1px)))")
+  padding-inline var(--surface-padding, 1rem)

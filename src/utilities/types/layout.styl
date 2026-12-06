@@ -1,4 +1,5 @@
 @require "../../mixins/layers"
+@require "../../mixins/borders"
 
 @layer utilities
   .flow
@@ -45,11 +46,25 @@
       flex-basis calc((30rem - 100%) * 999)
 
   .callout
-    padding var(--surface-padding, 1rem)
+    bordered-surface-padding()
     background s("var(--surface-subtle, color-mix(in oklch, var(--foreground, currentColor) 5%, var(--background, Canvas)))")
     border var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
     border-inline-start 4px solid var(--accent, GrayText)
     border-radius var(--radius-surface, 1.25rem)
+
+  .surface
+    background-color s("var(--surface-subtle, color-mix(in oklch, var(--foreground, currentColor) 5%, var(--background, Canvas)))")
+    background-image var(--surface-gradient, none)
+    border var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
+    border-radius var(--radius-surface, 1.25rem)
+    bordered-surface-padding()
+
+  .container
+    container-type inline-size
+    inline-size 100%
+
+  :is(.stack, .cluster, .grid, .flow, .sidebar, .switcher) > :not(dialog)
+    margin-block 0
 
   .grid
     display grid
@@ -65,10 +80,11 @@
   .layout
     min-height 100%
     display grid
-    grid-template-columns 1fr
+    grid-template-columns minmax(0, 1fr)
 
     > *
       width 100%
+      min-inline-size 0
 
     &.header
       grid-template-rows auto 1fr
@@ -90,6 +106,3 @@
 
     &.aside
       grid-template-columns s("repeat(auto-fit, minmax(min(100%, 16rem), 1fr))")
-
-  aside
-    container-type inline-size

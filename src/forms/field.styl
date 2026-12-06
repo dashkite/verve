@@ -1,4 +1,5 @@
 @require "../mixins/layers"
+@require "../mixins/borders"
 
 label-row-styles()
   display flex
@@ -9,19 +10,20 @@ label-row-styles()
 label-btn-styles()
   display inline-block
   min-inline-size unset
+  min-block-size unset
   padding-inline 0
   padding-block 0
   border none
   background transparent
   color var(--information, AccentColor)
-  font-size var(--large-font-size, 1.125rem)
+  font-size var(--_large-copy-font-size, var(--large-font-size, 1.125rem))
 
 admonition-row-styles()
   display flex
   flex-flow row
   min-block-size 1lh
-  font-size var(--small-font-size, 0.75rem)
-  line-height var(--small-line-height, 1.25rem)
+  font-size var(--_small-copy-font-size, var(--small-font-size, 0.75rem))
+  line-height var(--_small-copy-line-height, var(--small-line-height, 1.25rem))
 
 :is([popover="hint"], [popover="auto"]):has(+ div > label)
   position absolute
@@ -30,11 +32,11 @@ admonition-row-styles()
   margin 0.5rem
   border var(--border-width, 1px) solid var(--information, AccentColor)
   border-radius var(--radius-surface, 1.25rem)
-  padding var(--surface-padding, 1rem)
+  bordered-surface-padding()
   background var(--background, Canvas)
   color var(--foreground, currentColor)
-  font-size var(--small-font-size, 0.75rem)
-  line-height var(--small-line-height, 1.25rem)
+  font-size var(--_small-copy-font-size, var(--small-font-size, 0.75rem))
+  line-height var(--_small-copy-line-height, var(--small-line-height, 1.25rem))
   font-style italic
   min-inline-size max-content
   max-inline-size 18rem

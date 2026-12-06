@@ -1,40 +1,31 @@
 @require "../mixins/layers"
+@require "../mixins/typography"
 
 sizes = smallest smaller small auto large larger largest
-
-copy-fs = 0.55rem 0.6875rem 0.825rem 1rem 1.375rem 1.7875rem 2.2rem
-copy-lh = 1rem 1.25rem 1.5rem 1.5rem 2.5rem 3.25rem 4rem
-heading-fs = 0.85rem 1.0625rem 1.4875rem 1.7rem 2.3375rem 2.975rem 3.6125rem
-heading-lh = 1rem 1.25rem 1.75rem 2rem 2.75rem 3.5rem 4.25rem
-chrome-fs = 0.4875rem 0.65rem 0.975rem 1.1375rem 1.625rem 2.1125rem 2.925rem
-chrome-lh = 0.75rem 1rem 1.5rem 1.75rem 2.5rem 3.25rem 4.5rem
+deltas = -3 -2 -1 0 1 2 3
 
 @layer utilities
   for size, i in sizes
     if size != auto
       level = unquote(size)
-      c-fs = copy-fs[i]
-      c-lh = copy-lh[i]
-      h-fs = heading-fs[i]
-      h-lh = heading-lh[i]
-      .{level}
-        font-size s("var(--%s-copy-font-size, %s)", level, c-fs)
-        line-height s("var(--%s-copy-line-height, %s)", level, c-lh)
+      delta = deltas[i]
+      .{level}, :host(.{level})
+        shift-scale(delta)
+        font-size var(--_copy-font-size, var(--default-copy-font-size, 1rem))
+        line-height var(--_copy-line-height, var(--default-copy-line-height, 1.5rem))
 
-        p, li, blockquote, dd
-          font-size s("var(--%s-copy-font-size, %s)", level, c-fs)
-          line-height s("var(--%s-copy-line-height, %s)", level, c-lh)
+      header.{level},
+      footer.{level},
+      nav.{level},
+      summary.{level}
+        font-size var(--_small-chrome-font-size, var(--small-chrome-font-size, 0.875rem))
+        line-height var(--_small-chrome-line-height, var(--small-chrome-line-height, 1.25rem))
 
-        h1, h2, h3, h4, h5, h6
-          font-size s("var(--%s-heading-font-size, %s)", level, h-fs)
-          line-height s("var(--%s-heading-line-height, %s)", level, h-lh)
-
-  header, footer
-    for size, i in sizes
-      if size != auto
-        level = unquote(size)
-        m-fs = chrome-fs[i]
-        m-lh = chrome-lh[i]
-        &.{level}, .{level}
-          font-size s("var(--%s-chrome-font-size, %s)", level, m-fs)
-          line-height s("var(--%s-chrome-line-height, %s)", level, m-lh)
+      button.{level},
+      a[role="button"].{level},
+      .button.{level},
+      input[type="submit"].{level},
+      input[type="reset"].{level},
+      input[type="button"].{level}
+        font-size var(--_small-chrome-font-size, var(--small-chrome-font-size, 0.875rem))
+        line-height var(--_copy-line-height, var(--default-copy-line-height, 1.5rem))

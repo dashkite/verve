@@ -24,7 +24,6 @@ color = colors
 utilitySheets = [
   Utilities.admonitions
   Utilities.alignment
-  Utilities.borders
   Utilities.colors
   Utilities.justification
   Utilities.navigation
@@ -34,6 +33,7 @@ utilitySheets = [
   Utilities.typography
   Utilities.Types.icon
   Utilities.Types.layout
+  Utilities.borders
 ]
 
 utilities = utilitySheets.join "\n"
