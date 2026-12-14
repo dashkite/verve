@@ -4,6 +4,10 @@ label:has(> input[type="checkbox"])
   gap var(--cluster-gap, 0.75rem)
   align-items center
 
+label:has(> input[type="checkbox"]:disabled)
+  opacity 0.5
+  cursor not-allowed
+
 input[type="checkbox"]
   display grid
   place-content center
@@ -33,3 +37,10 @@ input[type="checkbox"]
 
   &:checked::before
     transform scale(1)
+
+  &:disabled
+    opacity 0.5
+    cursor not-allowed
+
+label > input[type="checkbox"]:disabled
+  opacity 1

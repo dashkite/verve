@@ -109,9 +109,10 @@ $forms \to stylesheet$
 `@layer forms` CSS Grid form layout (`form > main`, `form > section`,
 `form > footer`), `fieldset`/`legend`, non-monospace inputs and textareas
 (`.shortest`..`.longest`), `select`, custom `checkbox` and `radio`, `range` +
-`datalist`, `color`, `file`, theme-aware `:-webkit-autofill`, admonition classes,
-and native Popover revealed hints (`[popover="hint"]`, `[popover="auto"]`,
-`button[popovertarget]`).
+`datalist`, `color`, `file`, consistent `:disabled` states (`opacity: 0.5;
+cursor: not-allowed` across controls and wrapper labels without double-dimming),
+theme-aware `:-webkit-autofill`, admonition classes, and native Popover revealed
+hints (`[popover="hint"]`, `[popover="auto"]`, `button[popovertarget]`).
 
 ```coffeescript
 import assert from "@dashkite/assert"
@@ -226,7 +227,9 @@ assert Lexicon.colors.includes "--light-primary-background"
 $Semantic \to namespace$
 
 Namespace exposing individual `@layer semantic` and `@layer reset` sheet
-strings: `colors`, `layout`, `navigation`, `reset`, and `typography`.
+strings: `colors`, `layout`, `navigation` (including `:disabled` button/control
+styling and `a[aria-disabled="true"]` disabled links), `reset`, and
+`typography`.
 
 ```coffeescript
 import assert from "@dashkite/assert"

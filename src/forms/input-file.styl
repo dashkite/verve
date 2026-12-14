@@ -8,3 +8,14 @@ label:has(> input[type="file"])
 
   & > input
     display none
+
+label:has(> input[type="file"]:disabled)
+  opacity 0.5
+  cursor not-allowed
+
+input[type="file"]:disabled
+  opacity 0.5
+  cursor not-allowed
+
+label > input[type="file"]:disabled
+  opacity 1

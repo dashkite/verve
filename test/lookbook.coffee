@@ -474,6 +474,27 @@ runFormsProbe = ( start, baseUrl ) ->
     assert ( sf.radioAppearance == "none" ) &&
       ( sf.radioW > 0 ) && ( sf.radioH > 0 ),
       "Shadow DOM #{ label } radio must render with non-zero dimensions"
+
+  dc = data.disabledControls
+  for key in [
+    "cbLabel", "cbStandalone", "radioLabel", "radioStandalone"
+    "range", "color", "fileLabel", "fileStandalone"
+  ]
+    assert ( dc[ key ].opacity == "0.5" ) &&
+      ( dc[ key ].cursor == "not-allowed" ),
+      "disabled #{ key } must apply opacity 0.5 and cursor not-allowed " +
+      "(got opacity=#{ dc[ key ].opacity }, cursor=#{ dc[ key ].cursor })"
+  for key in [ "cbInner", "radioInner" ]
+    assert ( dc[ key ].opacity == "1" ) &&
+      ( dc[ key ].cursor == "not-allowed" ),
+      "wrapped disabled #{ key } must avoid double-dimming " +
+      "(got opacity=#{ dc[ key ].opacity }, cursor=#{ dc[ key ].cursor })"
+  for [ name, link ] in ( Object.entries data.disabledLinks )
+    assert ( link.opacity == "0.5" ) &&
+      ( link.cursor == "not-allowed" ) &&
+      ( link.pointerEvents == "none" ),
+      "disabled link #{ name } must apply opacity 0.5, not-allowed, " +
+      "and pointer-events: none (got #{ JSON.stringify link })"
   return
 
 export default ->

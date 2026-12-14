@@ -207,6 +207,29 @@ export default ->
       assert !( css.includes "#000 inset" ), "autofill must not use #000"
       assert ( css.includes "input[type=\"radio\"]" )
       assert ( css.includes "textarea.longest" )
+      for disabledSel in [
+        "input[type=\"checkbox\"]:disabled"
+        "label:has(> input[type=\"checkbox\"]:disabled)"
+        "label > input[type=\"checkbox\"]:disabled"
+        "input[type=\"radio\"]:disabled"
+        "label:has(> input[type=\"radio\"]:disabled)"
+        "label > input[type=\"radio\"]:disabled"
+        "input[type=\"range\"]:disabled"
+        "input[type=\"color\"]:disabled"
+        "input[type=\"file\"]:disabled"
+        "label:has(> input[type=\"file\"]:disabled)"
+        "label > input[type=\"file\"]:disabled"
+      ]
+        assert ( forms.includes disabledSel ),
+          "forms missing disabled selector #{ disabledSel }"
+        assert ( css.includes disabledSel ),
+          "application.css missing disabled selector #{ disabledSel }"
+      assert ( Semantic.navigation.includes "a[aria-disabled=\"true\"]" ),
+        "Semantic.navigation missing a[aria-disabled=\"true\"]"
+      assert ( css.includes "a[aria-disabled=\"true\"]" ),
+        "application.css missing a[aria-disabled=\"true\"]"
+      assert ( Semantic.navigation.includes "pointer-events: none;" ),
+        "Semantic.navigation missing pointer-events: none on disabled links"
       for selector in forbiddenSelectors
         assert !( css.includes selector ), "HL3-CORE violation: #{ selector }"
       return

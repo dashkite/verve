@@ -79,3 +79,8 @@
     &:hover:not(:disabled)
       background-color var(--highlight, AccentColor)
       filter brightness(1.06)
+
+  a[aria-disabled="true"]
+    opacity 0.5
+    cursor not-allowed
+    pointer-events none

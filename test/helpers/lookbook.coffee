@@ -610,6 +610,10 @@ buildFormsHtml = ->
               <input id="lh-unchecked-cb" type="checkbox">
               <input id="lh-req-radio" type="radio" name="rg" required>
               <label><input id="lh-cb" type="checkbox" checked> Check</label>
+              <label id="lh-cb-dis-label">
+                <input id="lh-cb-dis" type="checkbox" disabled> Disabled Check
+              </label>
+              <input id="lh-cb-dis-standalone" type="checkbox" disabled>
               <div id="lh-radios">
                 <label>
                   <input id="lh-r1" type="radio" name="r1" checked> Radio A
@@ -618,7 +622,26 @@ buildFormsHtml = ->
                 <label>
                   <input id="lh-r2" type="radio" name="r1"> Radio B
                 </label>
+                <label id="lh-radio-dis-label">
+                  <input id="lh-radio-dis" type="radio" name="r1" disabled>
+                  Disabled Radio
+                </label>
               </div>
+              <input id="lh-radio-dis-standalone" type="radio" name="r2"
+                disabled>
+              <input id="lh-range-dis" type="range" min="0" max="10" disabled>
+              <input id="lh-color-dis" type="color" value="#336699" disabled>
+              <label id="lh-file-dis-label">
+                Upload<input id="lh-file-dis" type="file" disabled>
+              </label>
+              <input id="lh-file-dis-standalone" type="file" disabled>
+              <a id="lh-link-dis" href="#prose" aria-disabled="true">
+                Disabled Link
+              </a>
+              <a id="lh-btn-link-dis" class="button" href="#prose"
+                aria-disabled="true">Disabled Button Link</a>
+              <a id="lh-role-btn-dis" role="button" href="#prose"
+                aria-disabled="true">Disabled Role Button</a>
               <div id="arbor-field-control" class="field-control">
                 <label for="afc-inp">Arbor Label</label>
                 <input id="afc-inp" type="text" value="ok">
@@ -1241,6 +1264,50 @@ inspectFormsProbe = ->
   asideLhRadioPLh: parseFloat ( gs ( byId "aside-lh-radio-p" )).lineHeight
   lhHintBtnFs: parseFloat ( gs ( byId "lh-hint-btn" )).fontSize
   asideLhHintBtnFs: parseFloat ( gs ( byId "aside-lh-hint-btn" )).fontSize
+  disabledControls:
+    cbLabel:
+      opacity: ( gs ( byId "lh-cb-dis-label" )).opacity
+      cursor: ( gs ( byId "lh-cb-dis-label" )).cursor
+    cbInner:
+      opacity: ( gs ( byId "lh-cb-dis" )).opacity
+      cursor: ( gs ( byId "lh-cb-dis" )).cursor
+    cbStandalone:
+      opacity: ( gs ( byId "lh-cb-dis-standalone" )).opacity
+      cursor: ( gs ( byId "lh-cb-dis-standalone" )).cursor
+    radioLabel:
+      opacity: ( gs ( byId "lh-radio-dis-label" )).opacity
+      cursor: ( gs ( byId "lh-radio-dis-label" )).cursor
+    radioInner:
+      opacity: ( gs ( byId "lh-radio-dis" )).opacity
+      cursor: ( gs ( byId "lh-radio-dis" )).cursor
+    radioStandalone:
+      opacity: ( gs ( byId "lh-radio-dis-standalone" )).opacity
+      cursor: ( gs ( byId "lh-radio-dis-standalone" )).cursor
+    range:
+      opacity: ( gs ( byId "lh-range-dis" )).opacity
+      cursor: ( gs ( byId "lh-range-dis" )).cursor
+    color:
+      opacity: ( gs ( byId "lh-color-dis" )).opacity
+      cursor: ( gs ( byId "lh-color-dis" )).cursor
+    fileLabel:
+      opacity: ( gs ( byId "lh-file-dis-label" )).opacity
+      cursor: ( gs ( byId "lh-file-dis-label" )).cursor
+    fileStandalone:
+      opacity: ( gs ( byId "lh-file-dis-standalone" )).opacity
+      cursor: ( gs ( byId "lh-file-dis-standalone" )).cursor
+  disabledLinks:
+    plain:
+      opacity: ( gs ( byId "lh-link-dis" )).opacity
+      cursor: ( gs ( byId "lh-link-dis" )).cursor
+      pointerEvents: ( gs ( byId "lh-link-dis" )).pointerEvents
+    buttonClass:
+      opacity: ( gs ( byId "lh-btn-link-dis" )).opacity
+      cursor: ( gs ( byId "lh-btn-link-dis" )).cursor
+      pointerEvents: ( gs ( byId "lh-btn-link-dis" )).pointerEvents
+    roleButton:
+      opacity: ( gs ( byId "lh-role-btn-dis" )).opacity
+      cursor: ( gs ( byId "lh-role-btn-dis" )).cursor
+      pointerEvents: ( gs ( byId "lh-role-btn-dis" )).pointerEvents
   vfAuto: probeShadow "vf-auto"
   vfHint: probeShadow "vf-hint"
 
