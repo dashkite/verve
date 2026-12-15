@@ -43,6 +43,7 @@
     "@dashkite/amen-console": "link:../amen-console",
     "@dashkite/assert": "^0.7.31",
     "@dashkite/genie": "^0.20.26",
+    "@dashkite/genie-atlas": "link:../genie-atlas",
     "@dashkite/genie-clean": "^0.13.26",
     "@dashkite/genie-coffee": "link:../genie-coffee",
     "@dashkite/genie-lint": "link:../genie-lint",
@@ -53,7 +54,6 @@
     "@dashkite/katana": "link:../katana",
     "@dashkite/mimic": "link:../mimic",
     "@dashkite/reverie": "link:../reverie",
-    "@dashkite/stylist": "link:../stylist",
-    "esbuild": "^0.28.2"
+    "@dashkite/stylist": "link:../stylist"
   }
 }

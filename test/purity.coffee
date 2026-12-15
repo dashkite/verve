@@ -1,8 +1,8 @@
 import fs from "node:fs/promises"
 import path from "node:path"
-import esbuild from "esbuild"
 import assert from "@dashkite/assert"
 import { test } from "@dashkite/amen"
+import { isString } from "@dashkite/joy/type"
 
 srcRoot = path.resolve "build/browser/src"
 
@@ -72,17 +72,15 @@ export default ->
         await checkFilePurity filePath
       return
 
-    test "esbuild bundles @dashkite/verve browser entrypoint cleanly as ESM", ->
-      built = await esbuild.build
-        entryPoints: [ path.join srcRoot, "index.js" ]
-        bundle: true
-        write: false
-        format: "esm"
-        platform: "browser"
-        conditions: [ "browser", "import", "default" ]
-      assert.equal built.errors.length, 0
-      assert ( built.outputFiles[ 0 ].text.length > 0 ),
-        "expected non-empty esbuild browser bundle"
+    test "Atlas resolves @dashkite/verve browser ESM import map cleanly", ->
+      response = await fetch "#{ process.env.ATLAS_URL }/import-map.json"
+      assert.equal response.status, 200
+      importMap = await response.json()
+      entryUrl = importMap.imports?[ "@dashkite/verve" ]
+      assert ( isString entryUrl ),
+        "expected @dashkite/verve in generated import map"
+      entryResponse = await fetch entryUrl
+      assert.equal entryResponse.status, 200
       return
 
   ]

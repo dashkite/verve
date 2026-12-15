@@ -21,3 +21,9 @@ stylus:
 
 audit:
   autonomous: true
+
+atlas:
+  build: ./build/browser
+  target: []
+  entries:
+    - ./test/helpers/atlas-entry.mjs

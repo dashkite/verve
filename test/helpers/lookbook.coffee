@@ -1,7 +1,6 @@
 import fs from "node:fs/promises"
 import http from "node:http"
 import path from "node:path"
-import esbuild from "esbuild"
 import Verve from "../../src"
 
 themes =
@@ -79,7 +78,7 @@ themes =
     """
 
 shadowBundleSource = """
-  import { component, forms } from "./build/browser/src/index.js";
+  import { component, forms } from "@dashkite/verve";
   import * as Stylist from "@dashkite/stylist";
 
   class LookbookField extends HTMLElement {
@@ -108,7 +107,7 @@ shadowBundleSource = """
   window.__lookbookReady = true;
 """
 
-buildLookbookHtml = ( themeName ) ->
+buildLookbookHtml = ( themeName, importMapJson ) ->
   theme = themes[ themeName ]
   """
     <!doctype html>
@@ -119,6 +118,7 @@ buildLookbookHtml = ( themeName ) ->
         <title>Verve Lookbook - #{ themeName }</title>
         <link rel="stylesheet" href="/application.css">
         <link rel="stylesheet" href="/theme/#{ themeName }.css">
+        <script type="importmap">#{ importMapJson }</script>
         <script type="module" src="/shadow.js"></script>
       </head>
       <body>
@@ -766,18 +766,10 @@ buildFormsHtml = ->
     </html>
   """
 
-buildShadowBundle = ->
-  built = await esbuild.build
-    stdin:
-      contents: shadowBundleSource
-      resolveDir: process.cwd()
-      loader: "js"
-    bundle: true
-    write: false
-    format: "esm"
-    platform: "browser"
-    conditions: [ "browser", "import", "default" ]
-  built.outputFiles[ 0 ].text
+fetchSafeImportMapJson = ->
+  response = await fetch "#{ process.env.ATLAS_URL }/import-map.json"
+  raw = await response.text()
+  raw.replace /<\/script/gi, "<\\/script"
 
 collectSheetPayload = ->
   sheetMap =
@@ -804,9 +796,9 @@ collectSheetPayload = ->
 
 createLookbookServer = ->
   cssPath = path.resolve "build/browser/src/application.css"
-  [ appCss, shadowJs ] = await Promise.all [
+  [ appCss, importMapJson ] = await Promise.all [
     fs.readFile cssPath, "utf8"
-    buildShadowBundle()
+    fetchSafeImportMapJson()
   ]
   sheetsJson = collectSheetPayload()
   server = http.createServer ( req, res ) ->
@@ -816,7 +808,7 @@ createLookbookServer = ->
       res.end appCss
     else if pathname == "/shadow.js"
       res.writeHead 200, "content-type": "application/javascript"
-      res.end shadowJs
+      res.end shadowBundleSource
     else if pathname == "/sheets.json"
       res.writeHead 200, "content-type": "application/json"
       res.end sheetsJson
@@ -833,7 +825,7 @@ createLookbookServer = ->
       name = pathname.slice 6
       if themes[ name ]?
         res.writeHead 200, "content-type": "text/html"
-        res.end buildLookbookHtml name
+        res.end buildLookbookHtml name, importMapJson
       else
         res.writeHead 404
         res.end "Not found"
