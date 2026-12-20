@@ -280,4 +280,11 @@ export default ->
         assert ( css.includes tierBindExpr ), "missing #{ tierBindExpr }"
       return
 
+    test "includes semantic nav a[aria-current] active link rule", ->
+      css = await readApplicationCss()
+      ariaRule = "nav a[aria-current]:not([aria-current=\"false\"])"
+      assert ( css.includes ariaRule ),
+        "missing nav a[aria-current] semantic rule in application.css"
+      return
+
   ]

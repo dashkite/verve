@@ -323,6 +323,13 @@ runCascadeProbe = ( start, baseUrl ) ->
   assert ( shadows.compactSubmitBg == gradients.ctaBg ),
     "compact.styl must not clobber elevated submit button background"
 
+  { navAria } = data
+  assert ( navAria.currentBg != navAria.plainBg ) &&
+    ( navAria.currentWeight == "600" ) &&
+    ( navAria.falseBg == navAria.plainBg ),
+    "nav a[aria-current] must highlight active link " +
+    "and ignore aria-current=false"
+
   assert ( standalone.fg.length > 0 ) && ( standalone.bg.length > 0 ) &&
     ( standalone.subtle.length > 0 ) && ( standalone.focusRing.length > 0 ),
     "standalone Shadow DOM :host must resolve colors without Light DOM CSS"

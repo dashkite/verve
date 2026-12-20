@@ -24,6 +24,14 @@
   nav a
     text-decoration none
 
+  nav a[aria-current]:not([aria-current="false"]):not([role="button"]):not(.button)
+    color var(--foreground, currentColor)
+    font-weight 600
+    background-color s("color-mix(in oklch, var(--highlight, AccentColor) 14%, transparent)")
+    border-radius var(--radius-control, 0.25rem)
+    padding-inline calc(2 * var(--quantum, 0.25rem))
+    padding-block var(--quantum, 0.25rem)
+
   button,
   a[role="button"],
   .button,

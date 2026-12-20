@@ -191,7 +191,8 @@ $utilities \to stylesheet$
 
 Combined `@layer utilities` CSS string providing intrinsic layout primitives
 (`.stack`, `.cluster`, `.sidebar`, `.switcher`, `.grid`, `.flow`, `.wrap`,
-`.callout`, `.layout`, `.overflow-auto`, `.scroll-x`), `.coziest`..`.roomiest`
+`.callout`, `.surface`, `.container`, `.layout`, `.overflow-auto`,
+`.scroll-x`), `.coziest`..`.roomiest`
 proximity modifiers, `.smallest`..`.largest` scale modifiers,
 `.heading`/`.copy`/`.chrome`/`.minion` context modifiers, alignment,
 justification, orientation, `.border-*`, and admonitions (`.error`,
@@ -227,9 +228,9 @@ assert Lexicon.colors.includes "--light-primary-background"
 $Semantic \to namespace$
 
 Namespace exposing individual `@layer semantic` and `@layer reset` sheet
-strings: `colors`, `layout`, `navigation` (including `:disabled` button/control
-styling and `a[aria-disabled="true"]` disabled links), `reset`, and
-`typography`.
+strings: `colors`, `layout`, `navigation` (including `nav a[aria-current]`
+active link state, `:disabled` button/control styling, and
+`a[aria-disabled="true"]` disabled links), `reset`, and `typography`.
 
 ```coffeescript
 import assert from "@dashkite/assert"

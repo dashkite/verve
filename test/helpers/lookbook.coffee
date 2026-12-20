@@ -355,6 +355,12 @@ buildCascadeHtml = ->
             </section>
           </div>
 
+          <nav id="aria-nav">
+            <a id="nav-plain" href="#prim">Plain</a>
+            <a id="nav-current" href="#prim" aria-current="location">Current</a>
+            <a id="nav-false" href="#prim" aria-current="false">False</a>
+          </nav>
+
           <probe-shadow id="shadow-root-light"></probe-shadow>
           <section data-mode="dark">
             <probe-shadow id="shadow-in-dark"></probe-shadow>
@@ -1089,6 +1095,12 @@ inspectCascadeMatrix = ->
     ctaImg: ( gs ( byId "grad-cta-btn" )).backgroundImage
     cardImg: ( gs ( byId "grad-card" )).backgroundImage
     secBtnImg: ( gs ( byId "grad-sec-btn" )).backgroundImage
+  navAria:
+    plainBg: ( gs ( byId "nav-plain" )).backgroundColor
+    plainWeight: ( gs ( byId "nav-plain" )).fontWeight
+    currentBg: ( gs ( byId "nav-current" )).backgroundColor
+    currentWeight: ( gs ( byId "nav-current" )).fontWeight
+    falseBg: ( gs ( byId "nav-false" )).backgroundColor
 
 inspectStandaloneShadow = ->
   host = document.getElementById "standalone-host"
