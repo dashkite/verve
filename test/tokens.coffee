@@ -63,10 +63,24 @@ requiredTokens = [
   "--failure"
   "--information"
   "--error"
+  "--surface-sunken"
   "--surface-subtle"
+  "--surface-raised"
+  "--surface-overlay"
   "--border-color"
   "--muted"
   "--focus-ring"
+  "--on-highlight"
+  "--on-success"
+  "--on-info"
+  "--on-warning"
+  "--on-failure"
+  "--on-information"
+  "--on-error"
+  "--contact-shadow"
+  "--shadow-raised"
+  "--shadow-floating"
+  "--shadow-overlay"
   "--backdrop-gradient"
   "--surface-gradient"
   "--interactive-gradient"
@@ -368,8 +382,21 @@ export default ->
           Semantic.navigation.includes "var(--interactive-gradient, none)"
         ),
           "missing --interactive-gradient in Semantic.navigation"
-        assert ( Semantic.navigation.includes "filter: brightness(1.06)" ),
-          "missing brightness filter hover on elevated CTA buttons"
+        assert (
+          Semantic.navigation.includes "linear-gradient(var(--_state-layer)"
+        ),
+          "missing composable --_state-layer veil on buttons"
+        assert !( Semantic.navigation.includes "filter: brightness(" ),
+          "elevated CTA buttons must not mutate foreground ink via brightness"
+        assert (
+          Semantic.navigation.includes "[data-force-state=\"hover\"]"
+        ),
+          "missing [data-force-state=\"hover\"] inspection hook"
+        assert ( Semantic.navigation.includes "text-box-trim: trim-both" ),
+          "missing text-box-trim optical leading trim on buttons"
+        iconHasPattern = /:has\(>\s*:is\(\.icon,\s*svg,\s*named-icon\)/
+        assert ( iconHasPattern.test Semantic.navigation ),
+          "missing :has() optical padding rules for icon-bearing controls"
         assert ( Semantic.colors.includes "var(--backdrop-gradient, none)" ),
           "missing --backdrop-gradient in Semantic.colors"
         assert ( Semantic.colors.includes "background-repeat: no-repeat;" ),

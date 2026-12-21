@@ -59,6 +59,47 @@
     border-radius var(--radius-surface, 1.25rem)
     bordered-surface-padding()
 
+  .surface :is(pre, details)
+    background-color s("var(--surface-sunken, color-mix(in oklch, var(--foreground, currentColor) 8%, var(--background, Canvas)))")
+
+  :is(.surface, .callout) > :first-child:is(h1, h2, h3, h4, h5, h6, hgroup, p)
+    margin-block-start 0
+    text-box-trim trim-start
+    text-box-edge cap
+
+  :is(.surface, .callout) > :last-child:is(p, h1, h2, h3, h4, h5, h6)
+    margin-block-end 0
+    text-box-trim trim-end
+    text-box-edge alphabetic
+
+  .elevated
+    background-color var(--surface-raised, var(--background, Canvas))
+    box-shadow var(--shadow-raised, none)
+
+  .floating
+    background-color var(--surface-overlay, var(--background, Canvas))
+    box-shadow var(--shadow-floating, none)
+
+  .surface.interactive
+    --_state-layer transparent
+    background-image linear-gradient(var(--_state-layer), var(--_state-layer)), var(--surface-gradient, none)
+    cursor pointer
+    transition background-color 0.15s ease, box-shadow 0.2s ease, border-color 0.15s ease
+
+    &:hover,
+    &[data-force-state="hover"]
+      --_state-layer s("color-mix(in oklch, var(--highlight, AccentColor) 6%, transparent)")
+      border-color s("color-mix(in oklch, var(--highlight, AccentColor) 36%, var(--border-color, transparent))")
+
+    &:active,
+    &[data-force-state="active"]
+      --_state-layer s("color-mix(in oklch, var(--foreground, currentColor) 9%, transparent)")
+
+    &:focus-visible,
+    &[data-force-state="focus"]
+      outline 2px solid var(--highlight, AccentColor)
+      outline-offset 2px
+
   .container
     container-type inline-size
     inline-size 100%

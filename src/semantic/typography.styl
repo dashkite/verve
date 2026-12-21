@@ -176,6 +176,8 @@
   kbd
     font-size 0.85em
     line-height 1
+    text-box-trim trim-both
+    text-box-edge cap alphabetic
     padding-inline 0.4em
     padding-block-start s("max(0px, calc(var(--quantum, 0.25rem) - var(--border-width, 1px)))")
     padding-block-end s("max(0px, calc(var(--quantum, 0.25rem) - var(--border-width, 1px) * 2))")
@@ -247,9 +249,20 @@
     max-inline-size s("min(90vw, var(--copy-max-width, 65ch))")
     border var(--border-width, 1px) solid s("var(--border-color, color-mix(in oklch, var(--foreground, currentColor) 14%, var(--background, Canvas)))")
     border-radius var(--radius-surface, 1.25rem)
-    background var(--background, Canvas)
+    background-color var(--surface-overlay, var(--background, Canvas))
+    box-shadow var(--shadow-overlay, none)
     color var(--foreground, currentColor)
     bordered-surface-padding()
+
+  dialog > :first-child:is(h1, h2, h3, h4, h5, h6, hgroup, p)
+    margin-block-start 0
+    text-box-trim trim-start
+    text-box-edge cap
+
+  dialog > :last-child:is(p, h1, h2, h3, h4, h5, h6)
+    margin-block-end 0
+    text-box-trim trim-end
+    text-box-edge alphabetic
 
   dialog::backdrop
     background s("oklch(0 0 0 / 0.45)")

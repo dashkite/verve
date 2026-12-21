@@ -59,8 +59,12 @@ $colors \to stylesheet$
 
 Light/dark 3-tier OKLCH color system (`--light-{primary,secondary,tertiary}-*`,
 `--dark-{primary,secondary,tertiary}-*`, `light-dark(...)`, `[data-mode]`,
-`color-mix(in oklch, ...)` derived states, and `.primary`, `.secondary`,
-`.tertiary` semantic bindings).
+`color-mix(in oklch, ...)` graduated nested surface containers
+(`--surface-sunken`, `--surface-subtle`, `--surface-raised`,
+`--surface-overlay`), polarity-safe `--on-{highlight,success,info,warning,failure}`
+foreground tokens, `light-dark()` OKLCH `--contact-shadow` and
+`--shadow-{raised,floating,overlay}` elevation tokens, and `.primary`,
+`.secondary`, `.tertiary` semantic bindings).
 
 ```coffeescript
 import assert from "@dashkite/assert"
@@ -191,11 +195,14 @@ $utilities \to stylesheet$
 
 Combined `@layer utilities` CSS string providing intrinsic layout primitives
 (`.stack`, `.cluster`, `.sidebar`, `.switcher`, `.grid`, `.flow`, `.wrap`,
-`.callout`, `.surface`, `.container`, `.layout`, `.overflow-auto`,
-`.scroll-x`), `.coziest`..`.roomiest`
+`.callout`, `.surface`, `.surface.interactive`, `.elevated`, `.floating`,
+`.container`, `.layout`, `.overflow-auto`,
+`.scroll-x`), boundary `text-box-trim` leading trim inside framed surfaces,
+`.coziest`..`.roomiest`
 proximity modifiers, `.smallest`..`.largest` scale modifiers,
 `.heading`/`.copy`/`.chrome`/`.minion` context modifiers, alignment,
-justification, orientation, `.border-*`, and admonitions (`.error`,
+justification, orientation, `.border-*` (with automatic `--contact-shadow` on
+`.surface.border-none` and `.callout.border-none`), and admonitions (`.error`,
 `.warning`, `.information`, `.info`, `.success`). Semantic `<figure>` elements
 also provide `overflow-x: auto; max-inline-size: 100%;` so wrapping wide
 `<table>` elements in `<figure><table>` scrolls horizontally without breaking
@@ -229,8 +236,12 @@ $Semantic \to namespace$
 
 Namespace exposing individual `@layer semantic` and `@layer reset` sheet
 strings: `colors`, `layout`, `navigation` (including `nav a[aria-current]`
-active link state, `:disabled` button/control styling, and
-`a[aria-disabled="true"]` disabled links), `reset`, and `typography`.
+active link state, gradient-safe `--_state-layer` button veils with
+`[data-force-state="hover"|"active"|"focus"]` hooks, `text-box-trim` optical
+centering, `:has()` quantum optical padding for icon-bearing controls,
+`:disabled` button/control styling, and `a[aria-disabled="true"]` disabled
+links), `reset`, and `typography` (including `<dialog>` `--shadow-overlay` and
+`kbd` `text-box-trim`).
 
 ```coffeescript
 import assert from "@dashkite/assert"

@@ -30,3 +30,7 @@ border-names = "right" "bottom" "left" "top"
   .callout.border-none,
   .border-all.border-none
     padding-block var(--surface-padding, 1rem)
+
+  .surface.border-none:not(.elevated):not(.floating),
+  .callout.border-none:not(.elevated):not(.floating)
+    box-shadow var(--contact-shadow, none)

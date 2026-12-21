@@ -28,8 +28,10 @@ HTML5 and Shadow DOM `:host` semantics (`HL3-CORE`).
 - **Root Module Exports (`src/index.coffee`)**:
   - [`reset`](reference.md#reset): `@layer reset` baseline stylesheet string.
   - [`colors`](reference.md#colors) and [`color`](reference.md#color): Light/dark
-    3-tier OKLCH color tokens and `.primary`/`.secondary`/`.tertiary` semantic
-    bindings.
+    3-tier OKLCH color tokens, graduated surface containers (`--surface-sunken`,
+    `--surface-subtle`, `--surface-raised`, `--surface-overlay`), polarity-safe
+    `--on-*` foreground tokens, `--contact-shadow` and `--shadow-*` elevation
+    tokens, and `.primary`/`.secondary`/`.tertiary` semantic bindings.
   - [`typography`](reference.md#typography): 4-context `--quantum` harmonic
     scales and classless HTML5 typography bindings, keeping `quantized-scale`
     defaults on `:root` while binding `var(...)` compatibility aliases on

@@ -21,7 +21,8 @@ plain-input = 'input:not([type="checkbox"], [type="radio"], [type="range"], [typ
   border-color var(--warning, orange)
 
 {plain-input}:focus,
-{plain-input}:focus-visible
+{plain-input}:focus-visible,
+{plain-input}[data-force-state="focus"]:not(:disabled)
   outline none
   border-color var(--highlight, AccentColor)
   box-shadow 0 0 0 3px s("var(--focus-ring, oklch(from var(--highlight, AccentColor) l c h / 0.35))")

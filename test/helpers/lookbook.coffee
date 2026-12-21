@@ -361,6 +361,33 @@ buildCascadeHtml = ->
             <a id="nav-false" href="#prim" aria-current="false">False</a>
           </nav>
 
+          <div id="polish-probe">
+            <article id="surf-parent" class="surface">
+              <h3>Nested Surface</h3>
+              <pre id="surf-pre"><code>nested()</code></pre>
+            </article>
+            <article id="surf-borderless" class="surface border-none">
+              <p>Borderless contact shadow</p>
+            </article>
+            <article id="surf-elevated" class="surface elevated">
+              <p>Elevated surface</p>
+            </article>
+            <button id="btn-rest" type="button">Rest</button>
+            <button id="btn-forced-hover" type="button"
+              data-force-state="hover">Hover</button>
+            <button id="btn-cta-rest" class="primary" type="button">
+              CTA
+            </button>
+            <button id="btn-cta-hover" class="primary" type="button"
+              data-force-state="hover">CTA Hover</button>
+            <button id="btn-icon-lead" type="button">
+              <span class="icon">+</span><span>Add</span>
+            </button>
+            <button id="btn-icon-only" type="button" aria-label="Add">
+              <span class="icon">+</span>
+            </button>
+          </div>
+
           <probe-shadow id="shadow-root-light"></probe-shadow>
           <section data-mode="dark">
             <probe-shadow id="shadow-in-dark"></probe-shadow>
@@ -1101,6 +1128,23 @@ inspectCascadeMatrix = ->
     currentBg: ( gs ( byId "nav-current" )).backgroundColor
     currentWeight: ( gs ( byId "nav-current" )).fontWeight
     falseBg: ( gs ( byId "nav-false" )).backgroundColor
+  polish:
+    surfBg: ( gs ( byId "surf-parent" )).backgroundColor
+    sunkenPreBg: ( gs ( byId "surf-pre" )).backgroundColor
+    borderlessShadow: ( gs ( byId "surf-borderless" )).boxShadow
+    elevatedShadow: ( gs ( byId "surf-elevated" )).boxShadow
+    btnRestBg: ( gs ( byId "btn-rest" )).backgroundColor
+    btnForcedHoverBg: ( gs ( byId "btn-forced-hover" )).backgroundColor
+    ctaRestBg: ( gs ( byId "btn-cta-rest" )).backgroundColor
+    ctaForcedHoverBg: ( gs ( byId "btn-cta-hover" )).backgroundColor
+    ctaRestFg: ( gs ( byId "btn-cta-rest" )).color
+    ctaForcedHoverFg: ( gs ( byId "btn-cta-hover" )).color
+    plainPadStart: parseFloat ( gs ( byId "btn-rest" )).paddingInlineStart
+    plainPadEnd: parseFloat ( gs ( byId "btn-rest" )).paddingInlineEnd
+    leadPadStart: parseFloat ( gs ( byId "btn-icon-lead" )).paddingInlineStart
+    leadPadEnd: parseFloat ( gs ( byId "btn-icon-lead" )).paddingInlineEnd
+    iconOnlyW: ( byId "btn-icon-only" ).getBoundingClientRect().width
+    iconOnlyH: ( byId "btn-icon-only" ).getBoundingClientRect().height
 
 inspectStandaloneShadow = ->
   host = document.getElementById "standalone-host"

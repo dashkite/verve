@@ -287,4 +287,32 @@ export default ->
         "missing nav a[aria-current] semantic rule in application.css"
       return
 
+    test "derives nested surfaces, on-status ink, elevation, and trim", ->
+      css = await readApplicationCss()
+      for prop in [
+        "--surface-sunken:"
+        "--surface-raised:"
+        "--surface-overlay:"
+        "--on-highlight: var(--background);"
+        "--on-success:"
+        "--on-info:"
+        "--on-warning:"
+        "--on-failure:"
+        "--contact-shadow:"
+        "--shadow-raised:"
+        "--shadow-floating:"
+        "--shadow-overlay:"
+      ]
+        assert ( css.includes prop ), "missing derived lexicon token #{ prop }"
+      assert ( /\.surface\s+:is\(pre,\s*details\)/.test css ),
+        "missing recessed nested surface rule for pre/details"
+      assert ( css.includes ".elevated" ) && ( css.includes ".floating" ),
+        "missing .elevated / .floating elevation utilities"
+      assert ( css.includes ".surface.interactive" ),
+        "missing .surface.interactive state layer rule"
+      assert ( css.includes "text-box-trim: trim-start" ) &&
+        ( css.includes "text-box-trim: trim-end" ),
+        "missing boundary text-box-trim rules on framed surfaces"
+      return
+
   ]

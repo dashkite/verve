@@ -323,12 +323,30 @@ runCascadeProbe = ( start, baseUrl ) ->
   assert ( shadows.compactSubmitBg == gradients.ctaBg ),
     "compact.styl must not clobber elevated submit button background"
 
-  { navAria } = data
+  { navAria, polish } = data
   assert ( navAria.currentBg != navAria.plainBg ) &&
     ( navAria.currentWeight == "600" ) &&
     ( navAria.falseBg == navAria.plainBg ),
     "nav a[aria-current] must highlight active link " +
     "and ignore aria-current=false"
+
+  assert ( polish.sunkenPreBg != polish.surfBg ),
+    "nested pre inside .surface must recess via --surface-sunken"
+  assert ( polish.borderlessShadow != "none" ),
+    ".surface.border-none must retain --contact-shadow boundary"
+  assert ( polish.elevatedShadow != "none" ) &&
+    ( polish.elevatedShadow != polish.borderlessShadow ),
+    ".surface.elevated must resolve --shadow-raised above contact ring"
+  assert ( polish.btnForcedHoverBg != polish.btnRestBg ) &&
+    ( polish.ctaForcedHoverBg != polish.ctaRestBg ) &&
+    ( polish.ctaForcedHoverFg == polish.ctaRestFg ),
+    "[data-force-state='hover'] must shift button surface without mutating fg"
+  assert ( polish.leadPadStart < polish.plainPadStart ) &&
+    ( polish.leadPadEnd == polish.plainPadEnd ) &&
+    (( polish.plainPadStart - polish.leadPadStart ) == 4 ),
+    "leading-icon button must shift start padding inward by 1 quantum (4px)"
+  assert (( Math.abs ( polish.iconOnlyW - polish.iconOnlyH )) <= 0.5 ),
+    "icon-only button must resolve to square quantum touch target"
 
   assert ( standalone.fg.length > 0 ) && ( standalone.bg.length > 0 ) &&
     ( standalone.subtle.length > 0 ) && ( standalone.focusRing.length > 0 ),
